@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="620" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">Product search: separate ingestion from low-latency serving</text>
+<text x="30" y="78">Original interview design. All traffic, policies and technologies are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">Incremental data path</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="140" width="235" height="90" rx="10"/><rect x="305" y="140" width="200" height="90" rx="10"/><rect x="545" y="140" width="250" height="90" rx="10"/><rect x="835" y="140" width="280" height="90" rx="10"/><rect x="1160" y="140" width="395" height="90" rx="10"/>
+</g>
+<text x="45" y="169" font-weight="bold">Authoritative catalog</text><text x="45" y="198">Committed changes</text><text x="45" y="221">Outbox / source CDC</text>
+<text x="320" y="169" font-weight="bold">Kafka</text><text x="320" y="198">Entity-keyed events</text><text x="320" y="221">Replay and bursts</text>
+<text x="560" y="169" font-weight="bold">Normalize / enrich</text><text x="560" y="198">Schema validation</text><text x="560" y="221">Async versioned vectors</text>
+<text x="850" y="169" font-weight="bold">Version-aware writer</text><text x="850" y="198">Atomic newer-version apply</text><text x="850" y="221">Retained deletion markers</text>
+<text x="1175" y="169" font-weight="bold">Lexical + optional vector index</text><text x="1175" y="198">Derived, rebuildable generations</text><text x="1175" y="221">Policy filters; advisory stock/price</text>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M265 185H303"/><path d="M505 185H543"/><path d="M795 185H833"/><path d="M1115 185H1158"/>
+</g>
+<text x="30" y="273" font-size="16">Serving adapters below query the lexical/vector indexes above; they do not read Kafka synchronously.</text>
+<text x="30" y="292" font-size="22" font-weight="bold">Serving path: parallel source calls, one remaining deadline</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="330" width="140" height="90" rx="10"/><rect x="210" y="330" width="255" height="90" rx="10"/><rect x="510" y="305" width="285" height="65" rx="10"/><rect x="510" y="390" width="285" height="65" rx="10"/><rect x="850" y="330" width="260" height="90" rx="10"/><rect x="1160" y="330" width="395" height="90" rx="10"/>
+</g>
+<text x="48" y="365" font-weight="bold">Client</text><text x="48" y="394">Query / filters</text>
+<text x="225" y="357" font-weight="bold">Gateway + cache</text><text x="225" y="384">Auth / market / limits</text><text x="225" y="409">Policy-complete keys</text>
+<text x="525" y="332" font-weight="bold">Lexical retrieval: mandatory</text><text x="525" y="356">Facet contract + bounded work</text>
+<text x="525" y="417" font-weight="bold">Vector retrieval: optional</text><text x="525" y="441">Independent bulkhead / deadline</text>
+<text x="865" y="357" font-weight="bold">Dedupe + fusion</text><text x="865" y="384">Bounded rerank</text><text x="865" y="409">Policy-safe candidates</text>
+<text x="1175" y="357" font-weight="bold">Response</text><text x="1175" y="384">Results, facets, stable cursor</text><text x="1175" y="409">Actual hybrid / lexical-only mode</text>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M170 375H208"/><path d="M465 355L508 338"/><path d="M465 395L508 422"/><path d="M795 338L848 355"/><path d="M795 422L848 395"/><path d="M1110 375H1158"/>
+</g>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="505" width="450" height="70" rx="10"/><rect x="525" y="505" width="500" height="70" rx="10"/><rect x="1070" y="505" width="485" height="70" rx="10"/>
+</g>
+<text x="45" y="534" font-weight="bold">Generation registry / control plane</text><text x="45" y="561">Verified cutover; current rollback generation</text>
+<text x="540" y="534" font-weight="bold">Metrics, relevance evaluation, reconciliation</text><text x="540" y="561">Source-to-visible lag, drift, p99, quality and cost</text>
+<text x="1085" y="534" font-weight="bold">Security boundary</text><text x="1085" y="561">Authorization never becomes optional on failure</text>
+</g></svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="610" viewBox="0 0 1600 610">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="610" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">Ratings and reviews: durable acceptance, controlled publication</text>
+<text x="30" y="78">Original proposed answer to a reported prompt; not Target internals. Policy and scale are assumptions.</text>
+<text x="30" y="116" font-size="22" font-weight="bold">Submission and moderation</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="140" width="270" height="92" rx="10"/><rect x="340" y="140" width="300" height="92" rx="10"/><rect x="680" y="140" width="190" height="92" rx="10"/><rect x="910" y="140" width="300" height="92" rx="10"/><rect x="1250" y="140" width="305" height="92" rx="10"/>
+</g>
+<text x="45" y="169" font-weight="bold">Client + API + eligibility</text><text x="45" y="196">Auth / limits / purchase checks</text><text x="45" y="223">Stable idempotency key</text>
+<text x="355" y="169" font-weight="bold">Review authority: PostgreSQL</text><text x="355" y="196">Revision + state + outbox</text><text x="355" y="223">Conditional ownership / uniqueness</text>
+<text x="695" y="169" font-weight="bold">Kafka + relay</text><text x="695" y="196">Replayable changes</text><text x="695" y="223">Duplicate tolerant</text>
+<text x="925" y="169" font-weight="bold">Moderation worker / provider</text><text x="925" y="196">Exact immutable revision</text><text x="925" y="223">Bounded retries / isolation</text>
+<text x="1265" y="169" font-weight="bold">Conditional DB publication</text><text x="1265" y="196">Current pending revision only</text><text x="1265" y="223">New state version + outbox event</text>
+<g stroke="#506078" stroke-width="2.5" marker-end="url(#arrow)"><path d="M300 186H338"/><path d="M640 186H678"/><path d="M870 186H908"/><path d="M1210 186H1248"/></g>
+<text x="30" y="271" font-size="16">Public listings read current published revisions from authority/read replicas; the aggregator supplies summaries, not review bodies.</text>
+<text x="30" y="294" font-size="22" font-weight="bold">Published-state projections and read boundaries</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="340" width="270" height="92" rx="10"/><rect x="350" y="308" width="330" height="85" rx="10"/><rect x="350" y="418" width="330" height="85" rx="10"/><rect x="745" y="308" width="355" height="85" rx="10"/><rect x="745" y="418" width="355" height="85" rx="10"/><rect x="1160" y="340" width="395" height="92" rx="10"/>
+</g>
+<text x="45" y="369" font-weight="bold">Committed state events</text><text x="45" y="396">Full published rating or null</text><text x="45" y="423">Ordered by review state version</text>
+<text x="365" y="337" font-weight="bold">Contribution aggregator</text><text x="365" y="364">Atomic latest contribution + summary</text><text x="365" y="386">Count / sum / histogram</text>
+<text x="365" y="447" font-weight="bold">Owner analytics pipeline</text><text x="365" y="474">Windowed trends / quality controls</text><text x="365" y="496">Versioned edits and removals</text>
+<text x="760" y="337" font-weight="bold">Public listing + summary cache</text><text x="760" y="364">Published-only; bounded staleness</text><text x="760" y="386">Takedown policy still enforced</text>
+<text x="760" y="447" font-weight="bold">Owner insight store + API</text><text x="760" y="474">Owner authorization / provenance</text><text x="760" y="496">No automatic compensation decisions</text>
+<text x="1175" y="369" font-weight="bold">Public / authorized owner clients</text><text x="1175" y="396">Separate scopes and cache keys</text><text x="1175" y="423">Freshness and sample-size metadata</text>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M300 367L348 350"/><path d="M300 406L348 460"/><path d="M680 350H743"/><path d="M680 460H743"/><path d="M1100 350L1158 367"/><path d="M1100 460L1158 410"/>
+</g>
+<rect x="30" y="545" width="1525" height="45" rx="8" fill="#fff5df" stroke="#a58545"/>
+<text x="45" y="574">Operations: moderation pending age, outbox lag, drift reconciliation, visibility/security alerts and audited replay.</text>
+</g></svg>

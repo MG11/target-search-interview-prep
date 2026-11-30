@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="630" viewBox="0 0 1600 630">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="630" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="42" font-size="28" font-weight="bold">Reviews: critical request sequences, left to right</text>
+<text x="30" y="80">Acceptance is durable pending state, not public approval. Content revision and state version serve different purposes.</text>
+<text x="30" y="120" font-size="22" font-weight="bold">A. Submit / retry</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="142" width="280" height="92" rx="10"/><rect x="355" y="142" width="320" height="92" rx="10"/><rect x="720" y="142" width="405" height="92" rx="10"/><rect x="1170" y="142" width="385" height="92" rx="10"/>
+</g>
+<text x="45" y="171" font-size="16" font-weight="bold">1. Auth / validate / idempotency</text><text x="45" y="198">Same-key completed result?</text><text x="45" y="223">Payload mismatch is a conflict</text>
+<text x="370" y="171" font-size="16" font-weight="bold">2. Authoritative purchase eligibility</text><text x="370" y="198">Qualifying delivered purchase</text><text x="370" y="223">Timeout: explicit unavailable</text>
+<text x="735" y="171" font-weight="bold">3. Transaction: review + revision + outbox</text><text x="735" y="198">Unique customer/product; pending status</text><text x="735" y="223">Record retry response atomically</text>
+<text x="1185" y="171" font-weight="bold">4. Return pending resource</text><text x="1185" y="198">Lost response: same-key retry is safe</text><text x="1185" y="223">Relay publishes committed events</text>
+<g stroke="#506078" stroke-width="2.5" marker-end="url(#arrow)"><path d="M310 187H353"/><path d="M675 187H718"/><path d="M1125 187H1168"/></g>
+<text x="30" y="287" font-size="22" font-weight="bold">B. Moderate / edit / delete race</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="310" width="280" height="92" rx="10"/><rect x="355" y="310" width="320" height="92" rx="10"/><rect x="720" y="310" width="405" height="92" rx="10"/><rect x="1170" y="310" width="385" height="92" rx="10"/>
+</g>
+<text x="45" y="339" font-weight="bold">1. Load immutable revision</text><text x="45" y="366">Provider request tied to revision</text><text x="45" y="391">Worker quotas / deadlines</text>
+<text x="370" y="339" font-size="16" font-weight="bold">2. Decision returned asynchronously</text><text x="370" y="366">Meanwhile: user may edit/delete</text><text x="370" y="391">New revision / state version wins</text>
+<text x="735" y="339" font-weight="bold">3. Conditional state transition</text><text x="735" y="366">Current pending content revision matches?</text><text x="735" y="391">If not, old decision cannot publish</text>
+<text x="1185" y="339" font-weight="bold">4. Commit state + publication event</text><text x="1185" y="366">Increment state version in transaction</text><text x="1185" y="391">Full public contribution: rating or null</text>
+<g stroke="#506078" stroke-width="2.5" marker-end="url(#arrow)"><path d="M310 355H353"/><path d="M675 355H718"/><path d="M1125 355H1168"/></g>
+<text x="30" y="455" font-size="22" font-weight="bold">C. Aggregate correctly despite retries and reordering</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="478" width="280" height="92" rx="10"/><rect x="355" y="478" width="320" height="92" rx="10"/><rect x="720" y="478" width="405" height="92" rx="10"/><rect x="1170" y="478" width="385" height="92" rx="10"/>
+</g>
+<text x="45" y="507" font-weight="bold">1. Receive full state event</text><text x="45" y="534">Review ID / product / version</text><text x="45" y="559">Duplicate or older states possible</text>
+<text x="370" y="507" font-weight="bold">2. Lock contribution and compare</text><text x="370" y="534">Older/repeated: observed no-op</text><text x="370" y="559">Newer: compute replacement delta</text>
+<text x="735" y="507" font-weight="bold">3. One transaction: delta + new version</text><text x="735" y="534">Subtract old, add new, update histogram</text><text x="735" y="559">Contribution state commits with summary</text>
+<text x="1185" y="507" font-weight="bold">4. ACK after durable commit</text><text x="1185" y="534">Crash/replay cannot double-count</text><text x="1185" y="559">Invalidate views; reconcile with authority</text>
+<g stroke="#506078" stroke-width="2.5" marker-end="url(#arrow)"><path d="M310 523H353"/><path d="M675 523H718"/><path d="M1125 523H1168"/></g>
+<text x="30" y="611">Key invariant: histogram totals equal count; weighted histogram equals sum; only current published contributions count.</text>
+</g></svg>

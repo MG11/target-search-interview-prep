@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="630" viewBox="0 0 1600 630">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="630" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="42" font-size="28" font-weight="bold">Search: critical request sequences, left to right</text>
+<text x="30" y="80">Illustrative 200 ms budget; durable indexing and search visibility are different milestones.</text>
+<text x="30" y="120" font-size="22" font-weight="bold">A. Request serving</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="142" width="270" height="92" rx="10"/><rect x="345" y="142" width="360" height="92" rx="10"/><rect x="750" y="142" width="330" height="92" rx="10"/><rect x="1125" y="142" width="430" height="92" rx="10"/>
+</g>
+<text x="45" y="171" font-weight="bold">1. Validate and authorize</text><text x="45" y="198">Cursor / policy-safe cache</text><text x="45" y="223">Gateway: ~20 ms</text>
+<text x="360" y="171" font-weight="bold">2. Parallel lexical + vector calls</text><text x="360" y="198">Propagate remaining deadline</text><text x="360" y="223">Retrieval cutoff: ~100 ms budget</text>
+<text x="765" y="171" font-weight="bold">3. Dedupe, fuse, bounded rank</text><text x="765" y="198">Mandatory source must succeed</text><text x="765" y="223">Ranking: ~40 ms</text>
+<text x="1140" y="171" font-weight="bold">4. Return results and actual mode</text><text x="1140" y="198">Serialize / network: ~20 ms</text><text x="1140" y="223">Reserve: ~20 ms; measure every stage</text>
+<g stroke="#506078" stroke-width="2.5" marker-end="url(#arrow)"><path d="M300 187H343"/><path d="M705 187H748"/><path d="M1080 187H1123"/></g>
+<text x="30" y="287" font-size="22" font-weight="bold">B. Incremental indexing</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="310" width="270" height="92" rx="10"/><rect x="345" y="310" width="360" height="92" rx="10"/><rect x="750" y="310" width="330" height="92" rx="10"/><rect x="1125" y="310" width="430" height="92" rx="10"/>
+</g>
+<text x="45" y="339" font-weight="bold">1. Catalog commit + capture</text><text x="45" y="366">Mutation and outbox / CDC</text><text x="45" y="391">Complete committed changes</text>
+<text x="360" y="339" font-weight="bold">2. Kafka delivery and normalization</text><text x="360" y="366">Duplicates / replays allowed</text><text x="360" y="391">Entity version and schema retained</text>
+<text x="765" y="339" font-weight="bold">3. Atomic conditional index write</text><text x="765" y="366">Reject stale state / vectors</text><text x="765" y="391">Keep tombstone/version protection</text>
+<text x="1140" y="339" font-weight="bold">4. Durable sink ACK, then offset commit</text><text x="1140" y="366">Crash between steps: replay safely</text><text x="1140" y="391">Refresh later makes change searchable</text>
+<g stroke="#506078" stroke-width="2.5" marker-end="url(#arrow)"><path d="M300 355H343"/><path d="M705 355H748"/><path d="M1080 355H1123"/></g>
+<text x="30" y="455" font-size="22" font-weight="bold">C. Backfill and cutover</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="478" width="270" height="92" rx="10"/><rect x="345" y="478" width="360" height="92" rx="10"/><rect x="750" y="478" width="330" height="92" rx="10"/><rect x="1125" y="478" width="430" height="92" rx="10"/>
+</g>
+<text x="45" y="507" font-size="16" font-weight="bold">1. Consistent source snapshot</text><text x="45" y="534">Captured-change boundary</text><text x="45" y="559">Versioned new generation</text>
+<text x="360" y="507" font-weight="bold">2. Backfill + replay + live updates</text><text x="360" y="534">Same atomic version rules</text><text x="360" y="559">No deleted-item resurrection</text>
+<text x="765" y="507" font-weight="bold">3. Catch up and validate</text><text x="765" y="534">Counts / versions / deletes</text><text x="765" y="559">Quality and load shadow checks</text>
+<text x="1140" y="507" font-weight="bold">4. Conditional activation / alias switch</text><text x="1140" y="534">Old generation stays updated for rollback</text><text x="1140" y="559">Honor old cursor expiry before retirement</text>
+<g stroke="#506078" stroke-width="2.5" marker-end="url(#arrow)"><path d="M300 523H343"/><path d="M705 523H748"/><path d="M1080 523H1123"/></g>
+<text x="30" y="611">Kafka transaction boundaries do not include arbitrary Elasticsearch / REST side effects.</text>
+</g></svg>
