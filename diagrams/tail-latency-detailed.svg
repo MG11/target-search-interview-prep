@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="1080" fill="#ffffff"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#172b4d">
+<text x="30" y="45" font-size="27" font-weight="bold">Tail latency: one deadline, bounded branches, honest degradation</text>
+<text x="30" y="84" font-size="19">Original interview design. All targets and technology choices are assumptions, not Target internals.</text>
+<text x="30" y="130" font-size="21" font-weight="bold">REQUEST: parallel retrieval is not a fresh deadline per backend</text>
+<rect x="30" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="45" y="187" font-size="21" font-weight="bold">Gateway / auth</text>
+<text x="45" y="247" font-size="17">One monotonic deadline</text>
+<text x="45" y="272" font-size="17">Validate / policy / quota</text>
+<text x="45" y="297" font-size="17">Resolve generation/cache</text>
+<path d="M382 250H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="435" y="187" font-size="21" font-weight="bold">Parallel retrieval</text>
+<text x="435" y="247" font-size="17">Required lexical branch</text>
+<text x="435" y="272" font-size="17">Optional vector branch</text>
+<text x="435" y="297" font-size="17">Client-level timeouts / pools</text>
+<path d="M772 250H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="825" y="187" font-size="21" font-weight="bold">Fusion / ranking</text>
+<text x="825" y="247" font-size="17">Reserve remaining budget</text>
+<text x="825" y="272" font-size="17">Bound candidate/rerank work</text>
+<text x="825" y="297" font-size="17">Cancel or ignore late results</text>
+<path d="M1162 250H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="1215" y="187" font-size="21" font-weight="bold">Response</text>
+<text x="1215" y="247" font-size="17">Reserve assembly/network time</text>
+<text x="1215" y="272" font-size="17">Truthful serving mode</text>
+<text x="1215" y="297" font-size="17">Mandatory failure is explicit</text>
+<text x="30" y="400" font-size="21" font-weight="bold">DIAGNOSE: queueing and active processing are different causes</text>
+<rect x="30" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="45" y="457" font-size="21" font-weight="bold">User impact + SLO</text>
+<text x="45" y="517" font-size="17">Affected cohorts / p99</text>
+<text x="45" y="542" font-size="17">Error-budget burn</text>
+<text x="45" y="567" font-size="17">Compare recent rollout</text>
+<path d="M382 520H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="435" y="457" font-size="21" font-weight="bold">Stage traces</text>
+<text x="435" y="517" font-size="17">Queue wait vs active time</text>
+<text x="435" y="542" font-size="17">Cache / retrieval / ranking</text>
+<text x="435" y="567" font-size="17">Rare cohort / shard stragglers</text>
+<path d="M772 520H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="825" y="457" font-size="21" font-weight="bold">Resource saturation</text>
+<text x="825" y="517" font-size="17">CPU / GC / thread pools</text>
+<text x="825" y="542" font-size="17">Connections / rejection rate</text>
+<text x="825" y="567" font-size="17">Dependency correlation</text>
+<path d="M1162 520H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="1215" y="457" font-size="21" font-weight="bold">Cause hypothesis</text>
+<text x="1215" y="517" font-size="17">Deployment or query change?</text>
+<text x="1215" y="542" font-size="17">Measure before blind scaling</text>
+<text x="1215" y="567" font-size="17">Reproduce after mitigation</text>
+<text x="30" y="670" font-size="21" font-weight="bold">RESTORE: optional work may be shed; safety never becomes optional</text>
+<rect x="30" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="45" y="727" font-size="21" font-weight="bold">Safe rollback</text>
+<text x="45" y="787" font-size="17">Known current configuration</text>
+<text x="45" y="812" font-size="17">Compatible generation</text>
+<text x="45" y="837" font-size="17">Preserve authority</text>
+<path d="M382 790H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="435" y="727" font-size="21" font-weight="bold">Admission / bulkheads</text>
+<text x="435" y="787" font-size="17">Bound in-flight work</text>
+<text x="435" y="812" font-size="17">Affordable retries only</text>
+<text x="435" y="837" font-size="17">No unlimited abandoned calls</text>
+<path d="M772 790H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="825" y="727" font-size="21" font-weight="bold">Permitted degradation</text>
+<text x="825" y="787" font-size="17">Lexical-only / less rerank</text>
+<text x="825" y="812" font-size="17">No policy bypass</text>
+<text x="825" y="837" font-size="17">Do not call outage empty success</text>
+<path d="M1162 790H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="1215" y="727" font-size="21" font-weight="bold">Verify guardrails</text>
+<text x="1215" y="787" font-size="17">Latency + true success mode</text>
+<text x="1215" y="812" font-size="17">Relevance / freshness / cost</text>
+<text x="1215" y="837" font-size="17">Regression/canary tests</text>
+<rect x="30" y="925" width="1520" height="125" rx="10" fill="#f4f6f9"/>
+<text x="45" y="954" font-size="18">Illustrative 200 ms budget: gateway 20, parallel retrieval 100, ranking 40, response 20, reserve 20.</text>
+<text x="45" y="979" font-size="18">Ten independent branches at 99% within a time yield only about 90.4% all within that time; correlation changes it.</text>
+</g></svg>

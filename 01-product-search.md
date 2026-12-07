@@ -175,6 +175,44 @@ This assumes one canonical emitted mutation per entity/version. An existing sour
 
 ## 8. High-level architecture diagram
 
+### Easy-to-understand walkthrough
+
+**Think of a search index as a shop's fast product directory.** The catalog is the official product record; the directory contains the fields needed to find products quickly. Updating the official record and updating every directory copy need not happen at exactly the same instant. Our job is to make that delay bounded and prevent old changes from corrupting the directory.
+
+![Detailed product-search data, request and recovery paths](diagrams/product-search-detailed.png)
+
+[Editable detailed diagram](diagrams/product-search-detailed.svg).
+
+**Read the first lane: how products enter search.** The catalog commits a product change together with an outbox entry. The relay publishes that durable intent to Kafka, which buffers bursts and permits replay. A normalizer validates the schema and builds the search document. The writer stores it only if its authority-defined version is newer than the stored version. A deletion becomes a versioned non-searchable marker rather than simply disappearing without evidence. Search engines then refresh the indexed state so it becomes query-visible.
+
+The durable write and refresh are separate milestones. Committing a Kafka offset after the write can be correct even if the next refresh has not happened; the freshness measurement must still wait for actual search visibility.
+
+**Read the second lane: how a customer gets results.** The gateway resolves market/authorization, limits query complexity and starts a deadline. A compatible Redis cache hit can avoid retrieval, but cannot bypass a mandatory eligibility check. On a miss, lexical and optional vector retrieval run in parallel against the indexes from the first lane. Each relevant shard returns a bounded local candidate list. Fusion deduplicates candidates, combines rankings and optionally reranks a bounded set. The response includes permitted fields, declared facet semantics, a cursor and the actual serving mode.
+
+The diagram's retrieval box groups the parallel branches; it is not a new database. Likewise, the cache and gateway can be in the same deployment. Separate services only where scaling, ownership or failure isolation justify them.
+
+**Read the third lane: how we change or repair the directory.** A new generation starts from a consistent source snapshot and captured-change boundary. Snapshot and live events share the same version guard. We compare sampled source/index versions, deletion markers, counts, query relevance and lag. Only a verified generation becomes active. The previous generation remains current for rollback and existing cursors; an old but stale copy is not a safe rollback target.
+
+### Follow one real example through the system
+
+Suppose product `v123` has version 41, titled "Trail Shoe", and version 42 changes it to "Waterproof Trail Shoe".
+
+1. Catalog commits version 42 and the event intent. A publisher retry may emit the event twice.
+2. The writer first applies 42. The repeated 42 is an observed no-op; it does not perform a second business change.
+3. Before refresh, a query can still see 41 under the agreed freshness contract. After refresh, "waterproof trail shoe" can match the changed tokens.
+4. An embedding job started for 41 finishes late. Its source/model version does not match the current document, so it cannot attach a stale vector as current.
+5. Version 43 deletes the product. A backfill later carrying version 40 cannot recreate it because the retained marker says 43 is newer.
+
+For a hard legal takedown, waiting for ordinary index/cache freshness may be unacceptable. Use the agreed current visibility/deny check and fail closed if it cannot be established. Inventory and price shown in search remain advisory; checkout must validate the real purchase state.
+
+### Why this is fast without pretending it is free
+
+An inverted index jumps from query tokens to matching documents rather than scanning 10M products. Shards search slices in parallel; replicas provide alternate copies and read capacity. Cache avoids repeated work for popular eligible requests. The 200 ms budget limits retrieval and reranking work rather than allowing every dependency its own full 200 ms.
+
+If a query touches six shards and each returns 100 candidates, up to 600 lexical candidates reach the coordinator before deduplication. That is bounded but still real network/CPU work. More shards do not automatically make this faster, and bounded ANN candidates are not equivalent to exhaustive recall.
+
+**Design checks to explain aloud:** a replay cannot regress a product version; a delete cannot be undone by old data; a failed mandatory source is not an empty successful search; optional vector failure is explicitly lexical-only; a rebuild reconciles source state rather than trusting only consumer offsets.
+
 ![Product-search architecture, left to right](diagrams/search-architecture.png)
 
 [Editable SVG](diagrams/search-architecture.svg).

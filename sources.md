@@ -49,4 +49,12 @@ No access controls were bypassed. Signed-in Browser access was explicitly author
 - **Ratings/reviews:** reported prompt grounded in S02; the complete solution is original synthesis. No claim to know the interviewer's expected architecture.
 - Exactly two HLD answer documents plus 34 non-HLD standalone answers; see the [question matrix](questions/README.md) for exclusive provenance groups and source-to-answer mapping. No claim of a complete Target question bank.
 - Python 3 is the practice language. JVM concepts retain their language-specific semantics; allowed interview coding language is unknown.
-- The private repository request governs these artifacts and diagrams; nothing is uploaded publicly.
+- This playbook repository is public. Do not copy private source-book contents, account captures, candidate personal information or employer-internal architecture into it.
+
+## Design-review references: 7 December 2026
+
+The 13-topic walkthrough expansion starts from the existing two HLDs and T01-T09/L01/M01 answers. It does not claim new company-interview research, signed-in browsing or fresh Premium access. S01-S12 retain their original provenance and dates.
+
+Authorized reference reading also included the distributed-search design/indexing material in `MG11/Grokking-Modern-System-Design-Interview` and chapters 1, 4 and 10 of the Alex Xu Volume 1 book in `MG11/learningbooks`. These support general concepts such as separate indexing/serving, partitioned retrieval, caching, token buckets and asynchronous notifications. Source text/images are not reproduced here. The concrete diagrams, explanations, capacities and proposed contracts are original engineering synthesis; they are not claims about those sources' exact implementations.
+
+The review preserves stricter explicit boundaries for external sink replay, provider uncertainty, cache revocation and distributed quota failover. It does not imply that a book example or a Redis/Kafka feature alone guarantees end-to-end exactly-once behavior.

@@ -230,6 +230,44 @@ The OLTP DB is not the analytics warehouse. Owner trends use a derived analytica
 
 ## 8. High-level architecture diagram
 
+### Easy-to-understand walkthrough
+
+**Think of this system as a reception desk, an editor and a scoreboard.** The desk durably accepts a verified customer's review. The editor approves the exact text/rating revision. The scoreboard summarizes only the current published contributions. Those three jobs have different correctness and latency requirements, so they should not be one long synchronous request.
+
+![Detailed review submission, publication, reads and repair](diagrams/ratings-reviews-detailed.png)
+
+[Editable detailed diagram](diagrams/ratings-reviews-detailed.svg).
+
+**First lane: acceptance.** The API authenticates the author, checks an already completed idempotent request, validates content and obtains authoritative purchase eligibility. In one local database transaction it stores the review identity, immutable revision, pending state, response record and outbox intent. Only then does it return the pending resource. A durable `PENDING` result is success at acceptance, not evidence of publication.
+
+The purchase service is outside that database transaction. Store the agreed eligibility evidence/policy; do not draw a fictitious atomic transaction across orders and reviews. If the product requires eligibility to remain valid at the exact commit instant, use an authority-issued entitlement protocol instead of assuming a remote check provides that guarantee.
+
+**Second lane: publication and public reads.** The outbox relay emits work through Kafka. Moderation examines an immutable revision and conditionally publishes only when that revision is still current and pending. The state transition and its outbox event share a database transaction. Public lists read the current published revision from authority or an allowed read projection. The contribution aggregator separately builds rating summaries; it does not supply review bodies.
+
+Public reads in this lane summarize the resulting state; they are not synchronous calls made by a moderation worker to every customer. An owner dashboard is another authorized derived view, with its own freshness and sample-size information.
+
+**Third lane: edits, deletion and repair.** An edit creates a new content revision and, under this answer's conservative policy, hides the previous public one while moderation runs. A delete makes the public contribution null. Consumers replace the last applied contribution using state versions. Reconciliation compares summaries with the current published authority and repairs verified drift. Cache invalidation helps, but immediate takedown requires the stronger visibility boundary described in section 12.
+
+### Follow a review through edits and retries
+
+Alice submits four stars for `p123`. Her eligibility is valid; the API stores revision 1 at state version 1, pending. Suppose the response is lost. Retrying the same authenticated idempotency key returns the stored result rather than creating another review.
+
+Moderation approves revision 1 and moves state to version 2, published. The aggregate contribution changes from null to 4: count increases by one, sum by four, and the four-star bucket by one. A duplicate version-2 event changes nothing.
+
+Alice edits to two stars. Revision becomes 2 and state becomes version 3, pending. The full new public contribution is null, so the aggregator removes the old four-star contribution. Approval then emits state version 4 with contribution 2.
+
+Suppose the aggregator receives version 4 before version 3. It replaces its stored four-star contribution directly with two stars: subtract 4, add 2, retain one review. Later version 3 is stale and ignored. This works because each event contains the full new contribution, not merely an instruction such as "increment count".
+
+If an old moderation job for revision 1 finishes after the edit or delete, its conditional database update fails. It cannot approve revision 2 or resurrect a deleted review. Content revision answers **which text was reviewed**; state version answers **which public state is newer**.
+
+### Understand the scoreboard arithmetic
+
+For three published ratings `5, 4, 3`, count is 3 and sum is 12, so average is 4. Replacing the 4 with 2 gives sum `12 - 4 + 2 = 10` while count remains 3: average is approximately 3.33. Deleting the 5 gives count 2 and sum 5: average is 2.5.
+
+The old contribution row and summary delta must commit together. If they are separate writes, a crash can record one but not the other, and a retry may double-count. Lock/version-check the contribution and atomically update the product summary. A hot product can contend on that summary row; bucketed or stream-based aggregates are an evolution, not something the MVP needs unconditionally.
+
+**Design checks to explain aloud:** duplicate submission does not duplicate the review; late moderation cannot publish stale content; duplicate/reordered state events do not change the correct final summary; pending/rejected text is never public; average is absent when there are no ratings, not zero stars.
+
 ![Ratings/reviews architecture, left to right](diagrams/reviews-architecture.png)
 
 [Editable SVG](diagrams/reviews-architecture.svg).

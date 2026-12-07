@@ -8,7 +8,9 @@ Both cover sections 1-15, timing, clarifying questions, requirements/SLOs, worke
 
 They also include security/privacy, observability, operational tests, canary/rollback, cost drivers, interviewer checkpoints/follow-ups and a two-minute spoken closing. Ratings/reviews includes an assumption-based staffing/delivery plan because the reported interviewer asked for one.
 
-Four left-to-right PNGs accompany four editable SVGs: an architecture and sequence diagram for each design. No Mermaid.
+Seventeen left-to-right PNGs accompany seventeen editable SVGs: four original architecture/sequence diagrams plus thirteen detailed walkthroughs covering both HLDs, T01-T09, notifications and rate limiting. No Mermaid. The [system-design guide](system-design-guide.md) indexes the expanded scope and [text companions](diagrams/text-diagrams.md) support revision.
+
+The expansion adds concrete version/delete races, review contribution arithmetic, stream-time examples, backlog-drain calculations, cache stale-refill races, migration rollback boundaries, fan-out quantile intuition and operation-specific partition behavior. Notification/rate-limiter production HLDs each include scope, capacity, data/API/storage, flow, failure/recovery and trade-offs; the existing local implementations remain unchanged.
 
 Additional category counts: nine technical concepts, five JVM/backend concepts, nine DSA solutions, one notification LLD, one rate-limiter machine-coding exercise, one parsing/indexing debugging answer and eight leadership/project templates.
 
@@ -60,13 +62,13 @@ LLD follows 12 steps; machine coding nine; DSA five; concepts seven; debugging s
 
 ## Validation
 
-`python3 validate_playbook.py` checks two HLDs with sections 1-15, 34 additional answer files/category frameworks, the source/question matrix, local Markdown links, balanced fences, Python syntax and four SVG/PNG pairs.
+`python3 validate_playbook.py` checks two HLDs with sections 1-15, 34 additional answer files/category frameworks, the source/question matrix, local Markdown links/anchors, balanced fences, Python syntax and seventeen SVG/PNG pairs. It also checks that all thirteen selected design answers embed their corresponding detailed diagram and that production extensions preserve the local-code boundary.
 
 Numerical checks cover raw lexical/vector storage, replicated retention, annual review payload, backlog-drain capacity and the 480-minute plan.
 
 Four demos match documented outputs exactly. **29 tests** cover the nine algorithms, malformed/I/O parsing, replay/delete/recreation/concurrent versions, token-bucket limits/refill/pruning/clock errors and notification idempotency/unknown outcomes/attempt caps/in-flight concurrency. Small exhaustive color inputs and deep-tree cases provide focused additional coverage.
 
-Diagrams are rendered and visually reviewed. SQL snippets are illustrative schemas, not a deployed/tested database implementation; no build, load, chaos, recovery or production benchmark is claimed.
+Diagrams are rendered and visually reviewed. Structural validation does not establish architectural or production correctness. SQL snippets are illustrative schemas, not a deployed/tested database implementation; no build, load, chaos, recovery or production benchmark is claimed.
 
 Repository privacy, pushed commit and remote artifact paths are verified after publishing. Local temporary rendering dependencies are not committed.
 

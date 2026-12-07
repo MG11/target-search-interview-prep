@@ -2,6 +2,8 @@
 
 **34 additional standalone answers**, plus the two existing HLDs. Study the priority order, not every file equally. Technical answers use the seven-part concept framework; coding uses Algorithm/Approach/Code/Complexity/Edge Cases; LLD has 12 steps; machine coding has nine; leadership uses fact-safe STAR.
 
+For detailed design revision, use the [13-topic system-design guide](../system-design-guide.md). T01-T09 now include worked design walkthroughs and rendered diagrams; L01/M01 include full production HLD extensions explicitly separate from their local runnable examples.
+
 Evidence below is from pages already inspected on 30 November 2026. No new browsing or Premium access is claimed for this expansion. “Reported” means one account or company-tag metadata, not a confirmed Lead Search first-round question. Missing original constraints are replaced by explicitly chosen practice contracts.
 
 | ID | Question and answer | Evidence | Priority |

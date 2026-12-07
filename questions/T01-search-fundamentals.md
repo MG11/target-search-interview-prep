@@ -20,6 +20,36 @@ Specialized indexing and ranking support token relevance, facets and text search
 
 ## 4. Example
 
+### Design walkthrough
+
+![Inverted-index construction, distributed retrieval and pagination](../diagrams/search-fundamentals-detailed.png)
+
+[Editable diagram](../diagrams/search-fundamentals-detailed.svg).
+
+**Mental model: the index at the back of a book.** Rather than reading every page to find "waterproof", look up the word and jump to its page references. A search engine's postings are document references with statistics/positions needed for matching and scoring.
+
+The first lane builds this directory. Take three products:
+
+| Document | Simplified analyzed terms |
+|---|---|
+| A | waterproof, trail, shoe |
+| B | road, running, shoe |
+| C | waterproof, hiking, boot |
+
+The postings for `waterproof` include A/C; `shoe` includes A/B. If the practice query requires both terms, their intersection is A. A production query may use different Boolean/minimum-match rules; choose them explicitly rather than assuming every query means AND.
+
+Analysis turns text into tokens using compatible case normalization, tokenization and language rules. Exact SKU lookup uses a separate exact field because punctuation/stemming can change an identifier. The official catalog remains authoritative; these postings are a derived view.
+
+The second lane serves queries. The coordinator sends the query to relevant document shards, choosing an available copy of each shard rather than querying every replica. Each shard applies filters and returns local top candidates. The coordinator merges them and loads the necessary result fields.
+
+BM25 considers term rarity, saturating term frequency and length normalization. Repeating "shoe" 100 times should not make a bad product dominate indefinitely. Distributed term statistics and score comparability depend on engine/search mode; benchmark the actual configuration. Business relevance can add stock/quality signals, but lexical score is not proof of availability or permission.
+
+The third lane covers continued pages and maintenance. A refresh makes indexed changes searchable; it is separate from durable acknowledgment. A point-in-time handle keeps supported pagination on a compatible view. `search_after` uses the previous final sort values plus a unique tie-breaker; an expired handle requires a restart, not a fabricated continuation.
+
+**Capacity intuition:** six shards returning 50 candidates each send at most 300 candidates to the merge step for that branch. Facet aggregation can do substantially more work than those top hits. With 5 KB payloads for 10M documents, raw document payload is 50 GB; postings, stored fields, doc values, replicas and rebuild headroom are additional.
+
+**Check the design:** exact SKU lookup survives text-analysis changes; an update is measured through search visibility; two documents with equal scores paginate deterministically; required shard failure follows an explicit partial/failure policy. The full HLD requires trusted core retrieval rather than silently treating missing mandatory data as a complete result.
+
 For “waterproof running shoe,” retrieve analyzed title/description matches and apply market/category filters. Exact SKU “AB-123” should use an exact normalized field or dedicated matching path. Define facet counts independently of a tiny top-k hybrid candidate set.
 
 Write acknowledgment is different from refresh/search visibility. A successful update may not be searchable immediately. For deep pagination, prefer supported point-in-time plus `search_after` with a unique tie-breaker and explicit expiry; avoid unbounded offset scans.

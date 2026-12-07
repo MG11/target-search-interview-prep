@@ -58,7 +58,16 @@ def validate_documents() -> None:
             if target.startswith(("https://", "http://", "#")):
                 continue
             target_path = unquote(target.split("#")[0])
-            assert (path.parent / target_path).is_file(), (path, target)
+            resolved = path.parent / target_path
+            assert resolved.is_file(), (path, target)
+            if "#" in target and resolved.suffix == ".md":
+                fragment = unquote(target.split("#", 1)[1])
+                headings = re.findall(r"^#{1,6}\s+(.+)$", resolved.read_text(), re.M)
+                anchors = {
+                    re.sub(r"[^\w\s-]", "", heading.lower()).replace(" ", "-")
+                    for heading in headings
+                }
+                assert fragment in anchors, (path, target)
         if path in questions:
             assert set(re.findall(r"\bS\d{2}\b", text)) <= source_ids, path
         for block in re.findall(r"^```python\n(.*?)^```", text, re.M | re.S):
@@ -71,7 +80,37 @@ def validate_documents() -> None:
 
 def validate_diagrams_and_arithmetic() -> None:
     diagrams = ROOT / "diagrams"
-    assert len(list(diagrams.glob("*.svg"))) == len(list(diagrams.glob("*.png"))) == 4
+    expected = {
+        "search-architecture", "search-sequence",
+        "reviews-architecture", "reviews-sequence",
+    }
+    detailed = {
+        "product-search": ROOT / "01-product-search.md",
+        "ratings-reviews": ROOT / "02-ratings-reviews.md",
+        "search-fundamentals": ROOT / "questions/T01-search-fundamentals.md",
+        "hybrid-search": ROOT / "questions/T02-hybrid-search.md",
+        "kafka-correctness": ROOT / "questions/T03-kafka-correctness.md",
+        "kafka-streams": ROOT / "questions/T04-kafka-streams.md",
+        "consumer-lag": ROOT / "questions/T05-consumer-lag.md",
+        "redis-cache": ROOT / "questions/T06-redis.md",
+        "search-migration": ROOT / "questions/T07-search-migration.md",
+        "tail-latency": ROOT / "questions/T08-tail-latency.md",
+        "cap-consistency": ROOT / "questions/T09-cap.md",
+        "notifications": ROOT / "questions/L01-notifications.md",
+        "rate-limiter": ROOT / "questions/M01-rate-limiter.md",
+    }
+    expected.update(f"{name}-detailed" for name in detailed)
+    assert {path.stem for path in diagrams.glob("*.svg")} == expected
+    assert {path.stem for path in diagrams.glob("*.png")} == expected
+    for name, answer in detailed.items():
+        assert re.search(
+            rf"!\[[^\]]+\]\([^)\n]*diagrams/{name}-detailed\.png\)",
+            answer.read_text(),
+        ), answer
+        if name in {"notifications", "rate-limiter"}:
+            assert re.findall(r"^#### (\d+)\.", answer.read_text(), re.M) == [
+                str(number) for number in range(1, 16)
+            ], answer
     for svg in diagrams.glob("*.svg"):
         ET.parse(svg)
         data = svg.with_suffix(".png").read_bytes()
@@ -84,7 +123,9 @@ def validate_diagrams_and_arithmetic() -> None:
     assert math.isclose(10_000_000 * 2000 * 365 / 1e12, 7.3)
     assert 5000 + 600_000 / 300 == 7000
     assert 90 + 75 + 75 + 60 + 60 + 45 + 30 + 45 == 480
-    print("Four SVG/PNG pairs and worked capacity/study-plan arithmetic valid")
+    assert math.isclose(0.99 ** 10, 0.9043820750088044)
+    assert math.isclose((12 - 4 + 2 - 5) / (3 - 1), 2.5)
+    print("17 SVG/PNG pairs, 13 diagram-answer mappings and worked arithmetic valid")
 
 
 def validate_demos() -> None:
