@@ -1,5 +1,7 @@
 # Final-day cheat sheet
 
+**For your upcoming round 2, use the [HLD pack](rounds/round-2-system-design.md).** Focus on the two full designs, diagrams and correctness/latency follow-ups. Coding/JVM and broad STAR reminders below belong to separate tracks unless the format changes.
+
 ## Your Lead signal
 
 Frame scope -> define invariant -> choose simplest safe design -> justify alternatives -> explain failure/rollout -> measure outcome. Personal stories: say what **you** owned and credit partners.
@@ -42,4 +44,4 @@ Project/decision, disagreement/influence, incident, mentoring, failure/learning.
 
 What is the team's most important current challenge: freshness, relevance, tail latency or reliability? Where does the Lead own architecture versus influence partner teams?
 
-**Do not memorize every file.** Projects, search/Kafka correctness, JVM honesty, one HLD and BFS are the core; the rest is backup. Actual round/team format remains unconfirmed.
+**For round 2:** draw product search and ratings/reviews, walk requests/updates, defend invariants and explain failure/recovery/rollout. Search/Kafka/cache deep dives are supporting material; notification/rate-limiter HLDs are backup. Your HLD format is confirmed, but the exact prompt and duration are not. Deprioritize BFS/JVM exercises for this round.
