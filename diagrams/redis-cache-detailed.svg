@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="1080" fill="#ffffff"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#172b4d">
+<text x="30" y="45" font-size="27" font-weight="bold">Redis cache: reusable answers need complete policy and freshness</text>
+<text x="30" y="84" font-size="19">Original interview design. All targets and technology choices are assumptions, not Target internals.</text>
+<text x="30" y="130" font-size="21" font-weight="bold">REQUEST: a compatible hit saves work, not required authorization</text>
+<rect x="30" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="45" y="187" font-size="21" font-weight="bold">Scope + key</text>
+<text x="45" y="247" font-size="17">Auth / market / locale</text>
+<text x="45" y="272" font-size="17">Query / filters / snapshot</text>
+<text x="45" y="297" font-size="17">Generation / model / experiment</text>
+<path d="M382 250H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="435" y="187" font-size="21" font-weight="bold">Redis lookup</text>
+<text x="435" y="247" font-size="17">Short cache deadline</text>
+<text x="435" y="272" font-size="17">Hit: required visibility check</text>
+<text x="435" y="297" font-size="17">Miss: bounded computation</text>
+<path d="M772 250H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="825" y="187" font-size="21" font-weight="bold">Coalesce + origin</text>
+<text x="825" y="247" font-size="17">Share equivalent misses</text>
+<text x="825" y="272" font-size="17">Bound search concurrency</text>
+<text x="825" y="297" font-size="17">No unbounded index fallback</text>
+<path d="M1162 250H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="1215" y="187" font-size="21" font-weight="bold">Eligible response cache</text>
+<text x="1215" y="247" font-size="17">Fixed TTL / complete scope</text>
+<text x="1215" y="272" font-size="17">Truthful mode / negative TTL</text>
+<text x="1215" y="297" font-size="17">No failures cached as empty</text>
+<text x="30" y="400" font-size="21" font-weight="bold">CHANGE: invalidation can race with an old refill</text>
+<rect x="30" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="45" y="457" font-size="21" font-weight="bold">Authority mutation</text>
+<text x="45" y="517" font-size="17">Versioned update / deletion</text>
+<text x="45" y="542" font-size="17">Projection may still lag</text>
+<text x="45" y="567" font-size="17">Hard policy != advisory data</text>
+<path d="M382 520H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="435" y="457" font-size="21" font-weight="bold">Projection + invalidate</text>
+<text x="435" y="517" font-size="17">Origin applies change</text>
+<text x="435" y="542" font-size="17">Invalidate or change generation</text>
+<text x="435" y="567" font-size="17">Track propagation lag</text>
+<path d="M772 520H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="825" y="457" font-size="21" font-weight="bold">Refill race guard</text>
+<text x="825" y="517" font-size="17">Old reader can finish late</text>
+<text x="825" y="542" font-size="17">Reject incompatible population</text>
+<text x="825" y="567" font-size="17">Short TTL where staleness allowed</text>
+<path d="M1162 520H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="1215" y="457" font-size="21" font-weight="bold">Visibility boundary</text>
+<text x="1215" y="517" font-size="17">Current check for hard denial</text>
+<text x="1215" y="542" font-size="17">Fail closed when required</text>
+<text x="1215" y="567" font-size="17">TTL alone is not revocation</text>
+<text x="30" y="670" font-size="21" font-weight="bold">OUTAGE: losing cache can multiply origin load</text>
+<rect x="30" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="45" y="727" font-size="21" font-weight="bold">Redis slow / unavailable</text>
+<text x="45" y="787" font-size="17">Stop expensive repeated waits</text>
+<text x="45" y="812" font-size="17">Circuit / small deadline</text>
+<text x="45" y="837" font-size="17">Expose cache failure metrics</text>
+<path d="M382 790H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="435" y="727" font-size="21" font-weight="bold">Fallback admission</text>
+<text x="435" y="787" font-size="17">Coalesce equivalent work</text>
+<text x="435" y="812" font-size="17">Bound origin concurrency</text>
+<text x="435" y="837" font-size="17">Shed excess work explicitly</text>
+<path d="M772 790H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="825" y="727" font-size="21" font-weight="bold">Safe stale or failure</text>
+<text x="825" y="787" font-size="17">Only agreed safe staleness</text>
+<text x="825" y="812" font-size="17">No bypass of permission</text>
+<text x="825" y="837" font-size="17">Unavailable if no safe result</text>
+<path d="M1162 790H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="1215" y="727" font-size="21" font-weight="bold">Recover cache gradually</text>
+<text x="1215" y="787" font-size="17">Jittered TTL / warmup quota</text>
+<text x="1215" y="812" font-size="17">Monitor origin p99 + load</text>
+<text x="1215" y="837" font-size="17">No stampede on recovery</text>
+<rect x="30" y="925" width="1520" height="125" rx="10" fill="#f4f6f9"/>
+<text x="45" y="954" font-size="18">At 10000 QPS with 90% hits, origin receives about 1000 QPS; cache loss can expose ten times that load.</text>
+<text x="45" y="979" font-size="18">All cache/response paths preserve required policy and snapshot expiry. Cache keys do not establish permission.</text>
+</g></svg>

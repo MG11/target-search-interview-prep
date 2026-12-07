@@ -18,6 +18,32 @@ Blind scaling or retries can turn sink saturation into an outage. Separate resto
 
 ## 4. Example
 
+### Design walkthrough
+
+![Locate ingestion bottlenecks, control pressure and verify recovery](../diagrams/consumer-lag-detailed.png)
+
+[Editable diagram](../diagrams/consumer-lag-detailed.svg).
+
+**Mental model: a queue at a checkout counter.** More people arrive than the counter can serve, so the line grows. Adding people to the back room will not help if the checkout terminal is the actual bottleneck.
+
+The first lane is the ingestion path: producers append changes, Kafka partitions buffer them, consumers transform them, and the index accepts/refreshes them. Measure arrival rate and successful throughput at each stage. Count lag and age per partition; also measure source-commit-to-visible time, because a completed consumer write does not necessarily mean a searchable product.
+
+The second lane diagnoses the limiting resource. Is one partition hot, all consumers CPU-bound, embedding inference slow, or the sink rejecting work? Inspect queue wait, request duration, retries, rebalances and recent deployment/configuration changes. Healthy averages can hide a single hot product or market.
+
+The third lane mitigates and verifies. Roll back a bad change when safe, cap sink concurrency, isolate optional enrichment or scale the limiting stage. Retain events for recovery. Gradually drain backlog with enough spare capacity, and verify sampled source/index versions and deletions rather than relying solely on lower offsets.
+
+**Work the arithmetic:** arrivals are 5,000 events/s and completions 3,000/s, so backlog grows 2,000/s. After five minutes the added backlog is 600,000. To remove 600,000 over another five minutes while arrivals remain 5,000/s, the required completion rate is `5,000 + 600,000/300 = 7,000/s`.
+
+Scaling to 6,000/s still helps, but drains at only 1,000/s, taking ten minutes. This assumes representative event cost and sustainable sink capacity. A backlog of expensive enrichment events behaves differently from the same count of small deletes.
+
+**Would more consumers help?** With eight partitions and eight active consumer owners in one group, a ninth consumer does not gain another partition. With eight partitions and four consumers, more owners may help if those workers are saturated and the sink has headroom. If the index is already rejecting writes, more consumers/retries usually add pressure.
+
+A partition-count change can remap entity keys and disrupt assumed old/new ordering. Plan migration and retain sink version safety. A hot key needing serial semantics may not benefit from ordinary partition increases at all.
+
+**Failure policy:** do not discard updates to make lag green. Coalesce only replaceable states under explicit revocation/delete rules. Poison records need an observable repair owner. Bulk retries need caps, jitter and deadlines so the failed stage can recover.
+
+**Check the design:** observed throughput exceeds arrivals during drain; oldest affected event age improves; index refresh visibility follows; no required deletion/restriction was skipped; normal traffic stays within the SLO while recovery work runs.
+
 Index rejection rate rises with shard CPU after a refresh/mapping change. Roll back the offending change if safe, reduce write concurrency/batch pressure, isolate expensive enrichment and preserve durable events. Do not increase sink retries without bounded backoff/admission.
 
 If arrival is 5,000/s and processing is 3,000/s, backlog grows 2,000/s. To drain a 600,000-record backlog in five minutes while arrival stays 5,000/s requires sustained processing of 7,000/s, assuming representative records and enough downstream capacity.

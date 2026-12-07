@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="1080" fill="#ffffff"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#172b4d">
+<text x="30" y="45" font-size="27" font-weight="bold">Search migration: capture concurrent change, verify, retain rollback</text>
+<text x="30" y="84" font-size="19">Original interview design. All targets and technology choices are assumptions, not Target internals.</text>
+<text x="30" y="130" font-size="21" font-weight="bold">BUILD: snapshot and live change share one version contract</text>
+<rect x="30" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="45" y="187" font-size="21" font-weight="bold">Source snapshot + B</text>
+<text x="45" y="247" font-size="17">Consistent source view</text>
+<text x="45" y="272" font-size="17">Known CDC boundary B</text>
+<text x="45" y="297" font-size="17">Preserve concurrent changes</text>
+<path d="M382 250H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="435" y="187" font-size="21" font-weight="bold">Backfill + CDC</text>
+<text x="435" y="247" font-size="17">Rate-limited row copy</text>
+<text x="435" y="272" font-size="17">Replay later full-state events</text>
+<text x="435" y="297" font-size="17">Same stable entity IDs</text>
+<path d="M772 250H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="825" y="187" font-size="21" font-weight="bold">Guarded new writer</text>
+<text x="825" y="247" font-size="17">Atomic source-version apply</text>
+<text x="825" y="272" font-size="17">Deletion markers survive copy</text>
+<text x="825" y="297" font-size="17">No blind last-arrival write</text>
+<path d="M1162 250H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="1215" y="187" font-size="21" font-weight="bold">Candidate generation</text>
+<text x="1215" y="247" font-size="17">New mappings / analyzers</text>
+<text x="1215" y="272" font-size="17">Refresh and catch up</text>
+<text x="1215" y="297" font-size="17">Measure source-to-visible lag</text>
+<text x="30" y="400" font-size="21" font-weight="bold">SWITCH: completeness is proved, not guessed from row percentage</text>
+<rect x="30" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="45" y="457" font-size="21" font-weight="bold">Reconciliation</text>
+<text x="45" y="517" font-size="17">IDs / versions / hashes</text>
+<text x="45" y="542" font-size="17">Deletes / capture gaps</text>
+<text x="45" y="567" font-size="17">Hard filter/visibility invariants</text>
+<path d="M382 520H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="435" y="457" font-size="21" font-weight="bold">Shadow + load</text>
+<text x="435" y="517" font-size="17">Comparable query cohorts</text>
+<text x="435" y="542" font-size="17">Ranking tolerances separate</text>
+<text x="435" y="567" font-size="17">Privacy / capacity limits</text>
+<path d="M772 520H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="825" y="457" font-size="21" font-weight="bold">Canary gates</text>
+<text x="825" y="517" font-size="17">Quality / p99 / freshness</text>
+<text x="825" y="542" font-size="17">Rollback on hard violations</text>
+<text x="825" y="567" font-size="17">Sampled production cohort</text>
+<path d="M1162 520H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="1215" y="457" font-size="21" font-weight="bold">Atomic activation</text>
+<text x="1215" y="517" font-size="17">Routing or alias switch</text>
+<text x="1215" y="542" font-size="17">Compatible cursor/generation</text>
+<text x="1215" y="567" font-size="17">No write-source switch implied</text>
+<text x="30" y="670" font-size="21" font-weight="bold">ROLLBACK: the old serving path must remain current</text>
+<rect x="30" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="45" y="727" font-size="21" font-weight="bold">Maintain old path</text>
+<text x="45" y="787" font-size="17">Authority/CDC keeps it current</text>
+<text x="45" y="812" font-size="17">Rollback window defined</text>
+<text x="45" y="837" font-size="17">Source SQL or old search index</text>
+<path d="M382 790H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="435" y="727" font-size="21" font-weight="bold">Detect regression</text>
+<text x="435" y="787" font-size="17">Hard correctness gate</text>
+<text x="435" y="812" font-size="17">Relevant latency/quality signal</text>
+<text x="435" y="837" font-size="17">Named rollout owner</text>
+<path d="M772 790H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="825" y="727" font-size="21" font-weight="bold">Route back safely</text>
+<text x="825" y="787" font-size="17">Current compatible target</text>
+<text x="825" y="812" font-size="17">No stale-generation restore</text>
+<text x="825" y="837" font-size="17">Preserve existing cursor policy</text>
+<path d="M1162 790H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="1215" y="727" font-size="21" font-weight="bold">Retire deliberately</text>
+<text x="1215" y="787" font-size="17">Rollback window ended</text>
+<text x="1215" y="812" font-size="17">Cursors/replay obligations done</text>
+<text x="1215" y="837" font-size="17">Release temporary capacity</text>
+<rect x="30" y="925" width="1520" height="125" rx="10" fill="#f4f6f9"/>
+<text x="45" y="954" font-size="18">Source writes remain authoritative; snapshot/live writers both reject stale state in the new index.</text>
+<text x="45" y="979" font-size="18">If snapshot version 5 follows CDC delete version 6, tombstone 6 wins. Capture gaps block activation.</text>
+</g></svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="1080" fill="#ffffff"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#172b4d">
+<text x="30" y="45" font-size="27" font-weight="bold">Notifications: durable intent is not exactly-once recipient delivery</text>
+<text x="30" y="84" font-size="19">Original interview design. All targets and technology choices are assumptions, not Target internals.</text>
+<text x="30" y="130" font-size="21" font-weight="bold">ACCEPT: persist the business intent before returning success</text>
+<rect x="30" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="45" y="187" font-size="21" font-weight="bold">Internal producer</text>
+<text x="45" y="247" font-size="17">Trusted tenant / business event</text>
+<text x="45" y="272" font-size="17">Recipient + channel identity</text>
+<text x="45" y="297" font-size="17">Scoped idempotency key</text>
+<path d="M382 250H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="435" y="187" font-size="21" font-weight="bold">API + validation</text>
+<text x="435" y="247" font-size="17">Authenticate / content limits</text>
+<text x="435" y="272" font-size="17">Pinned template version</text>
+<text x="435" y="297" font-size="17">Same key/different body conflicts</text>
+<path d="M772 250H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="825" y="187" font-size="21" font-weight="bold">Intent DB transaction</text>
+<text x="825" y="247" font-size="17">Delivery + response + outbox</text>
+<text x="825" y="272" font-size="17">Unique business delivery key</text>
+<text x="825" y="297" font-size="17">Durability matches acknowledgment</text>
+<path d="M1162 250H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="155" width="350" height="190" rx="12" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="1215" y="187" font-size="21" font-weight="bold">Relay + channel queue</text>
+<text x="1215" y="247" font-size="17">Publish committed work</text>
+<text x="1215" y="272" font-size="17">Duplicate-tolerant buffering</text>
+<text x="1215" y="297" font-size="17">Isolate email / SMS capacity</text>
+<text x="30" y="400" font-size="21" font-weight="bold">DISPATCH: local ownership does not control a remote provider effect</text>
+<rect x="30" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="45" y="457" font-size="21" font-weight="bold">Worker claim</text>
+<text x="45" y="517" font-size="17">Conditional delivery version</text>
+<text x="45" y="542" font-size="17">One valid current owner</text>
+<text x="45" y="567" font-size="17">No lock held over provider I/O</text>
+<path d="M382 520H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="435" y="457" font-size="21" font-weight="bold">Policy + rendering</text>
+<text x="435" y="517" font-size="17">Current consent contract</text>
+<text x="435" y="542" font-size="17">Pinned template / safe variables</text>
+<text x="435" y="567" font-size="17">Suppressed is not delivered</text>
+<path d="M772 520H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="825" y="457" font-size="21" font-weight="bold">Provider adapter</text>
+<text x="825" y="517" font-size="17">Quota / bounded deadline</text>
+<text x="825" y="542" font-size="17">Stable dedupe key if supported</text>
+<text x="825" y="567" font-size="17">Known rejection vs uncertainty</text>
+<path d="M1162 520H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="425" width="350" height="190" rx="12" fill="#eef8ef" stroke="#5f8865" stroke-width="2"/>
+<text x="1215" y="457" font-size="21" font-weight="bold">Durable outcome</text>
+<text x="1215" y="517" font-size="17">Accepted / failed / unknown</text>
+<text x="1215" y="542" font-size="17">Attempt evidence + next action</text>
+<text x="1215" y="567" font-size="17">Queue progress after persistence</text>
+<text x="30" y="670" font-size="21" font-weight="bold">RECOVER: response loss may happen after the provider accepted</text>
+<rect x="30" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="45" y="727" font-size="21" font-weight="bold">Uncertain outcome</text>
+<text x="45" y="787" font-size="17">Timeout after possible send</text>
+<text x="45" y="812" font-size="17">Expired in-flight work</text>
+<text x="45" y="837" font-size="17">Never assume no external effect</text>
+<path d="M382 790H416" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="435" y="727" font-size="21" font-weight="bold">Reconcile or dedupe</text>
+<text x="435" y="787" font-size="17">Supported provider lookup/key</text>
+<text x="435" y="812" font-size="17">Retention window explicit</text>
+<text x="435" y="837" font-size="17">No blind unknown retry</text>
+<path d="M772 790H806" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="810" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="825" y="727" font-size="21" font-weight="bold">Callback + status</text>
+<text x="825" y="787" font-size="17">Verify signature/event identity</text>
+<text x="825" y="812" font-size="17">Accepted != delivered</text>
+<text x="825" y="837" font-size="17">Deduplicate / guard transitions</text>
+<path d="M1162 790H1196" stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="695" width="350" height="190" rx="12" fill="#fff5df" stroke="#a58545" stroke-width="2"/>
+<text x="1215" y="727" font-size="21" font-weight="bold">Repair + observability</text>
+<text x="1215" y="787" font-size="17">Pending age / unknown count</text>
+<text x="1215" y="812" font-size="17">Bound known-failure retries</text>
+<text x="1215" y="837" font-size="17">PII redaction / audit</text>
+<rect x="30" y="925" width="1520" height="125" rx="10" fill="#f4f6f9"/>
+<text x="45" y="954" font-size="18">All lanes reuse durable delivery authority. Local interview code does not implement this distributed architecture.</text>
+<text x="45" y="979" font-size="18">Lease fencing prevents protected stale state writes, not duplicate emails. Provider contract determines recovery safety.</text>
+</g></svg>

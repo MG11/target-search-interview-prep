@@ -4,6 +4,7 @@
 
 | Start here | Evidence | Focus |
 |---|---|---|
+| [Detailed system-design guide: 13 topics](system-design-guide.md) | Reviewed original designs; illustrative assumptions | Worked examples, plain-language explanations and a detailed left-to-right HLD for every topic |
 | [01. Product search platform](01-product-search.md) | Role-based practice; not a reported Target question | Retrieval latency, hybrid ranking, streaming correctness, migrations and operations |
 | [02. Product ratings and reviews](02-ratings-reviews.md) | One anonymous exact-title Lead Engineer first-round report | Verified-purchase eligibility, moderation, aggregates, owner insights and delivery estimation |
 | [Sources and confidence](sources.md) | Inspected public and signed-in sources | Role requirements versus reports versus engineering synthesis |
@@ -15,7 +16,7 @@
 
 Each **HLD** includes all 15 requested sections, actual capacity calculations, API contracts, schemas/indexes, technology alternatives, component explanations, critical request sequences, scaling, failure/recovery, security, observability, testing, rollout, cost and interviewer follow-ups. Other answers use your category-specific framework, not 15 HLD sections everywhere.
 
-Diagrams are original **left-to-right PNGs**, with editable SVG sources in `diagrams/`. No Mermaid. View the Markdown on GitHub to see the embedded images.
+Diagrams are original **left-to-right PNGs**, with editable SVG sources in `diagrams/`. There are 17 pairs: four original architecture/sequence diagrams plus 13 detailed design walkthroughs. [Text companions](diagrams/text-diagrams.md) support quick revision. No Mermaid. View the Markdown on GitHub to see the embedded images.
 
 **Interview use:** follow the timing map in each answer, clarify assumptions, and invite the interviewer to choose deeper branches. Full reference coverage does not mean delivering a 60-minute monologue.
 
