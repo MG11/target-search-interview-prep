@@ -1,5 +1,7 @@
 # System-design answers: understand the flow before memorizing components
 
+**Preparing for your confirmed round-2 HLD?** Start with the [prioritized round-2 pack](rounds/round-2-system-design.md) for reading order, timed practice and follow-ups. This page remains the complete 13-topic reference.
+
 This guide covers **13 design topics**: two complete HLD answers, nine search/distributed-systems topics, notification design and rate-limiter design. Every answer now includes a worked explanation and a detailed left-to-right rendered diagram. These are original practice designs, not Target's internal systems or a prediction of its interview questions.
 
 Diagrams are embedded with each answer and mirrored in the [public diagram gallery](https://github.com/MG11/interview-diagrams/tree/main/target-search-design). Editable SVGs and text companions are included.

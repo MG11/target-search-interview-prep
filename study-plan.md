@@ -1,6 +1,8 @@
 # Study order and offline interview scripts
 
-Interview assumed 1 December 2026 from “tomorrow.” Actual round format/duration is unknown. These are preparation plans, not claims about the interviewer's agenda. Read answers directly; no live mock interaction is required.
+**Current priority: [round 2 — System design / HLD](rounds/round-2-system-design.md).** You confirmed this format on 7 December 2026. Use that pack's four-hour/two-hour plan rather than the mixed coding/JVM schedule below.
+
+The following is the **earlier broad-preparation plan**, originally based on an assumed 1 December interview. Its date is historical, not your upcoming interview date. Mock formats remain useful in their matching [preparation tracks](rounds/README.md), but do not establish your round sequence or exact HLD prompt/duration.
 
 ## What to do first
 
@@ -30,9 +32,9 @@ Total 480 minutes. A full 60-minute mock replaces another block or uses addition
 
 If only three hours remain: projects 45, one HLD 45, Kafka/JVM 40, BFS/stack 30, incident/disagreement 20. Protect sleep; no new syllabus tomorrow morning.
 
-## Mock A: design-heavy first round
+## Mock A: HLD practice, usable for your round 2
 
-Grounded in S02's Lead ratings/reviews prompt; timing/branches are original.
+Grounded in S02's Lead ratings/reviews prompt, reported in another candidate's first round. Reused here for your confirmed HLD format, not relabeled as round-2 evidence. Timing/branches are original.
 
 | Minutes | Interviewer script | Strong checkpoint |
 |---|---|---|
