@@ -1,5 +1,9 @@
 # Final-day cheat sheet
 
+**Historical round-one sheet.** For Search-Team Round 2 use the
+[current final-day sheet](round-02-system-design/final-day.md); coding priorities
+below are not a prediction of the system-design round.
+
 ## Your Lead signal
 
 Frame scope -> define invariant -> choose simplest safe design -> justify alternatives -> explain failure/rollout -> measure outcome. Personal stories: say what **you** owned and credit partners.

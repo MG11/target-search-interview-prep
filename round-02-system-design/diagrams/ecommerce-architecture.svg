@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img">
+<title>Checkout: authoritative holds, durable orders and uncertain payments</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="620" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+<text x="30" y="42" font-size="26">Checkout: authoritative holds, durable orders and uncertain payments</text>
+<text x="30" y="76" font-size="17">Original proposed design; not Target internals. Read numbered flows and contracts in the answer.</text>
+<rect x="30" y="160" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="44" y="198" font-size="19">Catalog + search</text>
+<text x="44" y="230" font-size="17">Advisory discovery</text>
+<path d="M380 215L422 215" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="425" y="160" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="439" y="198" font-size="19">Checkout + quote</text>
+<text x="439" y="230" font-size="17">Auth; stable intent</text>
+<path d="M775 215L817 215" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="820" y="160" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="834" y="198" font-size="19">Inventory authority</text>
+<text x="834" y="230" font-size="17">Conditional expiring holds</text>
+<path d="M1170 215L1212 215" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="1215" y="160" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="1229" y="198" font-size="19">Order DB + outbox</text>
+<text x="1229" y="230" font-size="17">Order / response / intent</text>
+<rect x="30" y="380" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="44" y="418" font-size="19">Payment adapter</text>
+<text x="44" y="450" font-size="17">Stable provider attempt</text>
+<path d="M380 435L422 435" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="425" y="380" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="439" y="418" font-size="19">External provider</text>
+<text x="439" y="450" font-size="17">Outside local ACID</text>
+<path d="M775 435L817 435" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="820" y="380" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="834" y="418" font-size="19">Webhook + reconciler</text>
+<text x="834" y="450" font-size="17">UNKNOWN / ledger / CAS</text>
+<path d="M1170 435L1212 435" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="1215" y="380" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="1229" y="418" font-size="19">Kafka + downstream</text>
+<text x="1229" y="450" font-size="17">Fulfillment / notification</text>
+<text x="30" y="130" font-size="19">Upper row: primary authority / ingestion boundary</text>
+<text x="30" y="350" font-size="19">Lower row: related serving / control path (see answer for cross-row dependencies)</text>
+<text x="30" y="565" font-size="18">Arrows show logical dependency flow, not shared transactions or guaranteed synchronous calls.</text>
+</g></svg>

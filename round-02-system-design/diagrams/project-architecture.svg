@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img">
+<title>Project evolution: explicit authority and projection boundary</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="620" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+<text x="30" y="42" font-size="26">Project evolution: explicit authority and projection boundary</text>
+<text x="30" y="76" font-size="17">Original proposed design; not Target internals. Read numbered flows and contracts in the answer.</text>
+<rect x="30" y="160" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="44" y="198" font-size="19">Caller + auth</text>
+<text x="44" y="230" font-size="17">Contract; scoped key</text>
+<path d="M380 215L422 215" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="425" y="160" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="439" y="198" font-size="19">Existing service</text>
+<text x="439" y="230" font-size="17">Validate / conditional write</text>
+<path d="M775 215L817 215" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="820" y="160" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="834" y="198" font-size="19">SQL + outbox</text>
+<text x="834" y="230" font-size="17">Authority; transaction</text>
+<path d="M1170 215L1212 215" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="1215" y="160" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="1229" y="198" font-size="19">Kafka + projector</text>
+<text x="1229" y="230" font-size="17">Versioned full state</text>
+<rect x="30" y="380" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="44" y="418" font-size="19">Control / rollout</text>
+<text x="44" y="450" font-size="17">Flags; owner; CAS</text>
+<path d="M380 435L422 435" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="425" y="380" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="439" y="418" font-size="19">New read projection</text>
+<text x="439" y="450" font-size="17">Shadow; compare</text>
+<path d="M775 435L817 435" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="820" y="380" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="834" y="418" font-size="19">Bounded query API</text>
+<text x="834" y="450" font-size="17">Policy; deadline</text>
+<path d="M1170 435L1212 435" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="1215" y="380" width="350" height="110" rx="10" fill="#eaf2ff" stroke="#5479ab" stroke-width="2"/>
+<text x="1229" y="418" font-size="19">Measured response</text>
+<text x="1229" y="450" font-size="17">Canary; rollback gates</text>
+<text x="30" y="130" font-size="19">Upper row: primary authority / ingestion boundary</text>
+<text x="30" y="350" font-size="19">Lower row: related serving / control path (see answer for cross-row dependencies)</text>
+<text x="30" y="565" font-size="18">Arrows show logical dependency flow, not shared transactions or guaranteed synchronous calls.</text>
+</g></svg>

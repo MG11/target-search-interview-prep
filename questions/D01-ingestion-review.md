@@ -67,7 +67,10 @@ Run `python3 -m practice.demo ingestion`; test `python3 -m unittest practice.tes
 
 ## 5. Edge cases and review boundaries
 
-Blank input deliberately skipped; malformed JSON/object/fields yield issues; bool version rejected. A file read failure still fails. Equal version with different content is a source-contract conflict requiring production alerting/reconciliation, not arbitrary replacement; simulation assumes stable per-version content.
+Blank input deliberately skipped; malformed JSON/object/fields yield issues; bool
+version rejected. A file read failure still fails. Equal version with different
+content is a source-contract conflict requiring alerting/reconciliation, not
+arbitrary replacement; the simulation now raises ValueError explicitly for it.
 
 No deadlines/connections exist in this local parser. If external indexing is added, review remaining deadlines, bounded retries/bulkheads, resource ownership, partition-prefix offset commits, cancellation and schema contracts. Logging must not dump raw customer/product records. Strict all-or-nothing import needs staging and atomic publication; streaming writes alone cannot provide it.
 

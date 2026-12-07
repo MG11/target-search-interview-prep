@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="910" viewBox="0 0 1600 910" role="img">
+<title>Timelines: hybrid fan-out with current post and policy hydration - sequence</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="910" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+<text x="30" y="42" font-size="26">Timelines: hybrid fan-out with current post and policy hydration - sequence</text>
+<text x="30" y="76" font-size="17">Original proposed design; not Target internals. Read numbered flows and contracts in the answer.</text>
+<rect x="15" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="30" y="141" font-size="18">Author</text>
+<path d="M100 160V850" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<rect x="365" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="380" y="141" font-size="18">Post DB</text>
+<path d="M450 160V850" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<rect x="715" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="730" y="141" font-size="18">Fan-out</text>
+<path d="M800 160V850" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<rect x="1065" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="1080" y="141" font-size="18">Feed API</text>
+<path d="M1150 160V850" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<rect x="1415" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="1430" y="141" font-size="18">Policy</text>
+<path d="M1500 160V850" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<path d="M100 223L450 223" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="115" y="210" font-size="17">1. Post + retry identity + outbox txn</text>
+<path d="M450 308L100 308" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="115" y="295" font-size="17">2. Durably accepted post/version</text>
+<path d="M450 393L800 393" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="465" y="380" font-size="17">3. Outbox / Kafka delivery</text>
+<path d="M800 450h45v25h-45" stroke="#506078" fill="none" marker-end="url(#arrow)"/>
+<text x="650" y="442" font-size="17">4. Idempotent recipient pointer chunks</text>
+<path d="M1150 563L800 563" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="815" y="550" font-size="17">5. Read pointers / merge celebrity streams</text>
+<path d="M1150 648L1500 648" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="990" y="635" font-size="17">6. Hydrate current posts / membership</text>
+<path d="M1500 733L1150 733" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="990" y="720" font-size="17">7. Exclude deleted / blocked / private</text>
+<path d="M1150 790h45v25h-45" stroke="#506078" fill="none" marker-end="url(#arrow)"/>
+<text x="1000" y="782" font-size="17">8. Return bounded page / cursor</text>
+</g></svg>

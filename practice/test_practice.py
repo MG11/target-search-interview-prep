@@ -10,6 +10,7 @@ from practice.algorithms import (
 from practice.ingestion import ParseIssue, ProductEvent, VersionedIndex, parse_events
 from practice.notifications import Channel, NotificationService, RecordingSender, State
 from practice.rate_limiter import LimiterCapacityError, TokenBucketLimiter
+from practice.partition_progress import PartitionProgress
 
 
 class AlgorithmTests(unittest.TestCase):
@@ -157,6 +158,51 @@ class IngestionTests(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=8) as pool:
             list(pool.map(index.apply, reversed(events)))
         self.assertEqual(index.get("p"), ProductEvent("p", 99, "99"))
+
+    def test_equal_source_version_conflict_is_not_silently_discarded(self):
+        index = VersionedIndex()
+        index.apply(ProductEvent("p", 7, "original"))
+        with self.assertRaisesRegex(ValueError, "conflicting payload"):
+            index.apply(ProductEvent("p", 7, None))
+        self.assertEqual(index.get("p"), ProductEvent("p", 7, "original"))
+
+
+class PartitionProgressTests(unittest.TestCase):
+    def test_out_of_order_completion_cannot_skip_unfinished_record(self):
+        progress = PartitionProgress(epoch=3, next_offset=10)
+        for offset in (10, 11, 12):
+            progress.delivered(offset)
+        self.assertEqual(progress.complete(12, 3), 10)
+        self.assertEqual(progress.complete(10, 3), 11)
+        self.assertEqual(progress.complete(11, 3), 13)
+
+    def test_actual_delivered_offsets_can_have_gaps(self):
+        progress = PartitionProgress(epoch=1, next_offset=10)
+        for offset in (10, 12, 17):
+            progress.delivered(offset)
+        self.assertEqual(progress.complete(17, 1), 10)
+        self.assertEqual(progress.complete(12, 1), 10)
+        self.assertEqual(progress.complete(10, 1), 18)
+
+    def test_stale_worker_and_unknown_completion_never_advance(self):
+        progress = PartitionProgress(epoch=4, next_offset=20)
+        progress.delivered(20)
+        for offset, epoch in ((20, 3), (21, 4), (True, 4)):
+            with self.assertRaises(ValueError):
+                progress.complete(offset, epoch)
+        self.assertEqual(progress.next_offset, 20)
+        self.assertEqual(progress.complete(20, 4), 21)
+
+    def test_duplicate_completion_while_blocked_and_invalid_delivery(self):
+        progress = PartitionProgress(epoch=2, next_offset=8)
+        progress.delivered(8)
+        progress.delivered(9)
+        self.assertEqual(progress.complete(9, 2), 8)
+        self.assertEqual(progress.complete(9, 2), 8)
+        for offset in (9, 7, True):
+            with self.assertRaises(ValueError):
+                progress.delivered(offset)
+        self.assertEqual(progress.complete(8, 2), 10)
 
 
 class LimiterTests(unittest.TestCase):

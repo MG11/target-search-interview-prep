@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="995" viewBox="0 0 1600 995" role="img">
+<title>Indexing: all inputs share the atomic version gate - sequence</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="995" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+<text x="30" y="42" font-size="26">Indexing: all inputs share the atomic version gate - sequence</text>
+<text x="30" y="76" font-size="17">Original proposed design; not Target internals. Read numbered flows and contracts in the answer.</text>
+<rect x="15" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="30" y="141" font-size="18">Authority</text>
+<path d="M100 160V935" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<rect x="365" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="380" y="141" font-size="18">Kafka</text>
+<path d="M450 160V935" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<rect x="715" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="730" y="141" font-size="18">Consumer</text>
+<path d="M800 160V935" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<rect x="1065" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="1080" y="141" font-size="18">Index</text>
+<path d="M1150 160V935" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<rect x="1415" y="110" width="170" height="48" rx="8" fill="#eef8ef" stroke="#5f8865"/>
+<text x="1430" y="141" font-size="18">Offsets</text>
+<path d="M1500 160V935" stroke="#97a4b5" stroke-dasharray="6 5"/>
+<path d="M100 223L450 223" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="115" y="210" font-size="17">1. Committed change via outbox</text>
+<path d="M450 308L800 308" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="465" y="295" font-size="17">2. Deliver event / partition offset</text>
+<path d="M800 393L1150 393" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="815" y="380" font-size="17">3. Atomic newer-version apply</text>
+<path d="M1150 478L800 478" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="815" y="465" font-size="17">4. Durable per-item outcome</text>
+<path d="M800 535h45v25h-45" stroke="#506078" fill="none" marker-end="url(#arrow)"/>
+<text x="650" y="527" font-size="17">5. Crash before offset commit</text>
+<path d="M450 648L800 648" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="465" y="635" font-size="17">6. Replay after crash</text>
+<path d="M800 733L1150 733" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="815" y="720" font-size="17">7. Duplicate / stale observed no-op</text>
+<path d="M1150 818L800 818" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="815" y="805" font-size="17">8. Ack; preserve tombstone</text>
+<path d="M800 903L1500 903" stroke="#506078" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="815" y="890" font-size="17">9. Commit completed prefix after replay</text>
+</g></svg>

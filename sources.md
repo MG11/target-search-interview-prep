@@ -1,5 +1,13 @@
 # Evidence and provenance
 
+**Historical ledger, 30 November 2026.** The current reverse-chronological
+[Round 2 ledger](round-02-system-design/sources.md) records fresh browser research
+on 7 December, direct originals and changed access. Historical claims below
+describe that earlier inspection, not a fresh read by the writing session.
+In particular, Glassdoor now has one visible Lead and one visible Senior report;
+the rest remain gated. S06 mirror/original dates differ by one day; do not count
+them as independent corroboration. HI community metadata is not a Premium lesson.
+
 Sources were inspected on **30 November 2026** in the preceding research conversation. This expansion consolidates those inspected sources; it does **not** claim new browser/Premium access. All solutions are original engineering synthesis, not copied source solutions. Anonymous reports are not independently verified.
 
 ## Direct support for these two designs
@@ -37,7 +45,7 @@ S03/S04 support B02/B07/B08 official sample themes and B05's original failure va
 
 ## Inaccessible and weak references
 
-The [Glassdoor Lead page](https://www.glassdoor.co.in/Interview/Target-Lead-Engineer-Interview-Questions-EI_IE194.0,6_KO7,20.htm) failed direct fetch and redirected in Chrome to login/bot-detection. Only search snippets were visible, not report bodies.
+At the **30 November historical inspection**, the [Glassdoor Lead page](https://www.glassdoor.co.in/Interview/Target-Lead-Engineer-Interview-Questions-EI_IE194.0,6_KO7,20.htm) failed direct fetch and redirected in Chrome to login/bot-detection. Only search snippets were visible then. The [7 December ledger](round-02-system-design/sources.md) supersedes this access status for the specific visible reports it identifies.
 
 [TechPrep](https://www.techprep.app/blog/target-interview-process) was snippet-only after a 429. [Scale Engineer's Lead/L6 guide](https://scaleengineer.com/interviews/target/l6-software-engineer) was read in relevant sections but lacked attributable candidate/interview evidence there; its coding-first outline is low-confidence secondary guidance, not a verified exact-role sequence.
 
@@ -49,4 +57,6 @@ No access controls were bypassed. Signed-in Browser access was explicitly author
 - **Ratings/reviews:** reported prompt grounded in S02; the complete solution is original synthesis. No claim to know the interviewer's expected architecture.
 - Exactly two HLD answer documents plus 34 non-HLD standalone answers; see the [question matrix](questions/README.md) for exclusive provenance groups and source-to-answer mapping. No claim of a complete Target question bank.
 - Python 3 is the practice language. JVM concepts retain their language-specific semantics; allowed interview coding language is unknown.
-- The private repository request governs these artifacts and diagrams; nothing is uploaded publicly.
+- **Correction:** the established repository is PUBLIC, verified during the
+  7 December update. Its visibility is preserved. The earlier private-repository
+  sentence was incorrect; only publication-safe original preparation is included.

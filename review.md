@@ -1,5 +1,10 @@
 # Coverage, correctness and interview-usability review
 
+**Historical review of the 36-answer package.** See the
+[current Round 2 review](round-02-system-design/review.md) for ten additions,
+fresh evidence, corrected public-visibility/access statements, current checks
+and publishing. The root validator now covers both packages.
+
 ## Scope and coverage
 
 **36 standalone answers:** two HLDs and 34 additions. Product search is role-based practice; ratings/reviews is a reported Lead prompt with original solution.

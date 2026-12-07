@@ -1,5 +1,9 @@
 # Study order and offline interview scripts
 
+**Historical round-one plan, authored 30 November 2026.** Its “tomorrow” dates
+are not current interview information. For flexible Search-Team Round 2 study,
+use the [current plan](round-02-system-design/study-plan.md).
+
 Interview assumed 1 December 2026 from “tomorrow.” Actual round format/duration is unknown. These are preparation plans, not claims about the interviewer's agenda. Read answers directly; no live mock interaction is required.
 
 ## What to do first

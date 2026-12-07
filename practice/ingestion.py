@@ -60,6 +60,9 @@ class VersionedIndex:
     def apply(self, event: ProductEvent) -> bool:
         with self._lock:
             previous = self._events.get(event.product_id)
+            if (previous is not None and event.version == previous.version
+                    and event != previous):
+                raise ValueError("same source version has conflicting payload")
             if previous is not None and event.version <= previous.version:
                 return False
             self._events[event.product_id] = event
