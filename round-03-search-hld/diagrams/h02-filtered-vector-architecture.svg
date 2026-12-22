@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="730" viewBox="0 0 1600 730">
+<title>H02 filtered vector retrieval: plan by selectivity, then verify</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="730" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H02 filtered vector retrieval: plan by selectivity, then verify</text>
+<text x="30" y="78">Original interview design. All traffic, policies and technologies are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">Query path: compile filters, estimate selectivity, run one strategy</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="202" width="288" height="90" rx="10"/>
+<rect x="363" y="202" width="285" height="90" rx="10"/>
+<rect x="694" y="202" width="249" height="90" rx="10"/>
+<rect x="989" y="140" width="261" height="65" rx="10"/>
+<rect x="989" y="215" width="261" height="65" rx="10"/>
+<rect x="989" y="290" width="261" height="65" rx="10"/>
+<rect x="1295" y="202" width="274" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M318 247H361"/>
+<path d="M648 247H692"/>
+<path d="M943 247L987 172"/>
+<path d="M943 247H987"/>
+<path d="M943 247L987 322"/>
+<path d="M1250 172L1293 247"/>
+<path d="M1250 247H1293"/>
+<path d="M1250 322L1293 247"/>
+</g>
+<text x="45" y="231" font-weight="bold">Query + filters</text>
+<text x="45" y="256">Shoes &lt; INR 5,000, size 8</text>
+<text x="45" y="281">Available near me</text>
+<text x="378" y="231" font-weight="bold">Filter compiler</text>
+<text x="378" y="256">One AST + policy clauses</text>
+<text x="378" y="281">Category scope from QU</text>
+<text x="709" y="231" font-weight="bold">Estimator + planner</text>
+<text x="709" y="256">Bitmap cardinality</text>
+<text x="709" y="281">|E_s| and σ per shard</text>
+<text x="1004" y="169" font-weight="bold">Exact filtered scoring</text>
+<text x="1004" y="194">|E_s| ≤ 20,000</text>
+<text x="1004" y="244" font-weight="bold">Filter-aware ANN</text>
+<text x="1004" y="269">ef ≈ max(100, k/σ)</text>
+<text x="1004" y="319" font-weight="bold">Bounded expansion</text>
+<text x="1004" y="344">k' cap 4,000, fallback</text>
+<text x="1310" y="231" font-weight="bold">Verify + merge</text>
+<text x="1310" y="256">Re-check every hit</text>
+<text x="1310" y="281">Report strategy, underfill</text>
+<text x="30" y="383" font-size="16">Verified hits then enter H01 fusion with the lexical branch. Bitmaps and vectors share per-shard ordinals.</text>
+<text x="30" y="413" font-size="22" font-weight="bold">Data: eligibility structures stay as fresh as the index</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="435" width="477" height="65" rx="10"/>
+<rect x="30" y="510" width="477" height="65" rx="10"/>
+<rect x="552" y="460" width="481" height="90" rx="10"/>
+<rect x="1078" y="460" width="491" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M507 467L550 505"/>
+<path d="M507 542L550 505"/>
+<path d="M1033 505H1076"/>
+</g>
+<text x="45" y="464" font-weight="bold">Inventory events</text>
+<text x="45" y="489">Store availability (H03)</text>
+<text x="45" y="539" font-weight="bold">Price, catalog, policy</text>
+<text x="45" y="564">Versioned field updates</text>
+<text x="567" y="489" font-weight="bold">Bitmap builders</text>
+<text x="567" y="514">Store, size, price bucket</text>
+<text x="567" y="539">Offset watermark</text>
+<text x="1093" y="489" font-weight="bold">Shard index</text>
+<text x="1093" y="514">HNSW + int8 vector copy</text>
+<text x="1093" y="539">Ordinals match bitmaps</text>
+<text x="30" y="613" font-size="22" font-weight="bold">Quality, capacity and tuning</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="635" width="368" height="65" rx="10"/>
+<rect x="443" y="635" width="376" height="65" rx="10"/>
+<rect x="865" y="635" width="302" height="65" rx="10"/>
+<rect x="1212" y="635" width="357" height="65" rx="10"/>
+</g>
+<text x="45" y="664" font-weight="bold">Recall sampler</text>
+<text x="45" y="689">0.1% exact truth per σ bucket</text>
+<text x="458" y="664" font-weight="bold">Benchmark harness</text>
+<text x="458" y="689">HNSW vs ScaNN, equal recall</text>
+<text x="880" y="664" font-weight="bold">Planner thresholds</text>
+<text x="880" y="689">Versioned per engine</text>
+<text x="1227" y="664" font-weight="bold">Underfill metrics</text>
+<text x="1227" y="689">Expansion rounds, fallbacks</text>
+</g></svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="810" viewBox="0 0 1600 810">
+<title>H05 zero-downtime migration: build G2 beside G1, switch one manifest</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="810" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H05 zero-downtime migration: build G2 beside G1, switch one manifest</text>
+<text x="30" y="78">Original interview design. All traffic, policies and technologies are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">Source and build: one projection log feeds two independent generations</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="165" width="237" height="90" rx="10"/>
+<rect x="312" y="165" width="214" height="90" rx="10"/>
+<rect x="572" y="165" width="301" height="90" rx="10"/>
+<rect x="919" y="140" width="316" height="65" rx="10"/>
+<rect x="919" y="215" width="316" height="65" rx="10"/>
+<rect x="1281" y="140" width="288" height="65" rx="10"/>
+<rect x="1281" y="215" width="288" height="65" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M267 210H310"/>
+<path d="M526 210H570"/>
+<path d="M873 210L917 172"/>
+<path d="M873 210L917 247"/>
+<path d="M1235 172H1279"/>
+<path d="M1235 247H1279"/>
+</g>
+<text x="45" y="194" font-weight="bold">Authority topics</text>
+<text x="45" y="219">Catalog, price,</text>
+<text x="45" y="244">inventory, policy</text>
+<text x="327" y="194" font-weight="bold">H03 projector</text>
+<text x="327" y="219">Per-authority</text>
+<text x="327" y="244">version gates</text>
+<text x="587" y="194" font-weight="bold">Projection log</text>
+<text x="587" y="219">Compacted by variant_id</text>
+<text x="587" y="244">Versions + tombstones</text>
+<text x="934" y="169" font-weight="bold">G1 live sink</text>
+<text x="934" y="194">Own group; never stops</text>
+<text x="934" y="244" font-weight="bold">G2 snapshot + live sink</text>
+<text x="934" y="269">Bulk to O_s, sink from O_s</text>
+<text x="1296" y="169" font-weight="bold">G1: products_g1</text>
+<text x="1296" y="194">E1 vectors; serving</text>
+<text x="1296" y="244" font-weight="bold">G2: products_g2</text>
+<text x="1296" y="269">E2 vectors, hash cache</text>
+<text x="30" y="308" font-size="16">The snapshot keeps tombstones inside 30-day retention and bulk writes use external_gte, so a stale bulk write gets 409 instead of resurrecting a delete.</text>
+<text x="30" y="338" font-size="22" font-weight="bold">Verify: gates in order before any shopper sees G2</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="360" width="270" height="90" rx="10"/>
+<rect x="345" y="360" width="310" height="90" rx="10"/>
+<rect x="700" y="372" width="256" height="65" rx="10"/>
+<rect x="1002" y="360" width="293" height="90" rx="10"/>
+<rect x="1340" y="360" width="229" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M300 405H343"/>
+<path d="M655 405H698"/>
+<path d="M956 404H1000"/>
+<path d="M1295 405H1338"/>
+</g>
+<text x="45" y="389" font-weight="bold">Reconciler</text>
+<text x="45" y="414">4,096 bucket hashes</text>
+<text x="45" y="439">Source vs G2</text>
+<text x="360" y="389" font-weight="bold">Offline evaluation</text>
+<text x="360" y="414">NDCG@10 ≥ G1 − 0.5%</text>
+<text x="360" y="439">ANN recall@100 ≥ 0.95</text>
+<text x="715" y="401" font-weight="bold">Golden identifiers</text>
+<text x="715" y="426">100% at rank 1</text>
+<text x="1017" y="389" font-weight="bold">Shadow mirror, 5%</text>
+<text x="1017" y="414">2 days; no cache writes</text>
+<text x="1017" y="439">No impressions</text>
+<text x="1355" y="389" font-weight="bold">Diff store</text>
+<text x="1355" y="414">200 largest diffs</text>
+<text x="1355" y="439">Judged daily</text>
+<text x="30" y="488" font-size="22" font-weight="bold">Serve: one versioned manifest picks G1 or G2 per request</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="535" width="479" height="90" rx="10"/>
+<rect x="554" y="535" width="479" height="90" rx="10"/>
+<rect x="1079" y="510" width="490" height="65" rx="10"/>
+<rect x="1079" y="585" width="490" height="65" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M509 580H552"/>
+<path d="M1033 580L1077 542"/>
+<path d="M1033 580L1077 617"/>
+</g>
+<text x="45" y="564" font-weight="bold">Rollout service</text>
+<text x="45" y="589">canary 1 → 10 → 50%</text>
+<text x="45" y="614">default_manifest 41 → 42</text>
+<text x="569" y="564" font-weight="bold">Search API</text>
+<text x="569" y="589">manifest_id in cache key</text>
+<text x="569" y="614">Cursors carry manifest_id</text>
+<text x="1094" y="539" font-weight="bold">G1 + E1 query encoder</text>
+<text x="1094" y="564">Current rollback target</text>
+<text x="1094" y="614" font-weight="bold">G2 + E2 query encoder</text>
+<text x="1094" y="639">Never mixes vector spaces</text>
+<text x="30" y="688" font-size="22" font-weight="bold">Operations</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="710" width="356" height="65" rx="10"/>
+<rect x="431" y="710" width="311" height="65" rx="10"/>
+<rect x="788" y="710" width="386" height="65" rx="10"/>
+<rect x="1220" y="710" width="349" height="65" rx="10"/>
+</g>
+<text x="45" y="739" font-weight="bold">Hourly snapshots</text>
+<text x="45" y="764">Object storage + offsets</text>
+<text x="446" y="739" font-weight="bold">Region by region</text>
+<text x="446" y="764">48 hours apart</text>
+<text x="803" y="739" font-weight="bold">Rollback switch</text>
+<text x="803" y="764">Back on G1 within a minute</text>
+<text x="1235" y="739" font-weight="bold">Dual running</text>
+<text x="1235" y="764">≈13 days at ≈2× nodes</text>
+</g></svg>

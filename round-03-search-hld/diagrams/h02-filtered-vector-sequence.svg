@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<title>H02 filtered vector query: three selectivity regimes, left to right</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="600" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H02 filtered vector query: three selectivity regimes, left to right</text>
+<text x="30" y="78">Practice walkthrough of the answer's section 10. Example data, times and thresholds are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">A. The prompt's query: plan instead of post-filtering</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="140" width="270" height="90" rx="10"/>
+<rect x="345" y="140" width="277" height="90" rx="10"/>
+<rect x="667" y="140" width="301" height="90" rx="10"/>
+<rect x="1014" y="140" width="249" height="90" rx="10"/>
+<rect x="1308" y="140" width="261" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M300 185H343"/>
+<path d="M622 185H665"/>
+<path d="M968 185H1012"/>
+<path d="M1263 185H1306"/>
+</g>
+<text x="45" y="169" font-weight="bold">1. Parse</text>
+<text x="45" y="194">Scope: running-shoes</text>
+<text x="45" y="219">QU confidence 0.94</text>
+<text x="360" y="169" font-weight="bold">2. Estimate</text>
+<text x="360" y="194">≈188 eligible per shard</text>
+<text x="360" y="219">≈1,500 in total</text>
+<text x="682" y="169" font-weight="bold">3. Plan</text>
+<text x="682" y="194">188 &lt; 20,000</text>
+<text x="682" y="219">exact_filtered everywhere</text>
+<text x="1029" y="169" font-weight="bold">4. Score + verify</text>
+<text x="1029" y="194">≈0.2 ms per shard</text>
+<text x="1029" y="219">Top 100, all eligible</text>
+<text x="1323" y="169" font-weight="bold">5. Fuse</text>
+<text x="1323" y="194">H01 RRF with lexical</text>
+<text x="1323" y="219">Filtered recall 100%</text>
+<text x="30" y="268" font-size="22" font-weight="bold">B. An engine that only post-filters: bounded expansion</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="302" width="256" height="65" rx="10"/>
+<rect x="331" y="302" width="232" height="65" rx="10"/>
+<rect x="609" y="302" width="286" height="65" rx="10"/>
+<rect x="941" y="302" width="296" height="65" rx="10"/>
+<rect x="1283" y="290" width="286" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M286 334H329"/>
+<path d="M563 334H607"/>
+<path d="M895 334H939"/>
+<path d="M1237 334H1281"/>
+</g>
+<text x="45" y="331" font-weight="bold">6. k' = 100</text>
+<text x="45" y="356">3 eligible, σ ≈ 3%</text>
+<text x="346" y="331" font-weight="bold">7. k' = 400</text>
+<text x="346" y="356">≈12 eligible</text>
+<text x="624" y="331" font-weight="bold">8. k' = 1,600</text>
+<text x="624" y="356">≈48 ≥ 24: page is full</text>
+<text x="956" y="331" font-weight="bold">9. k' = 3,200</text>
+<text x="956" y="356">≈96; 4,000 cap is next</text>
+<text x="1298" y="319" font-weight="bold">10. Cap or deadline</text>
+<text x="1298" y="344">Exact fallback if local</text>
+<text x="1298" y="369">Else underfilled</text>
+<text x="30" y="418" font-size="22" font-weight="bold">C. A broad filter (near me only): filter-aware ANN</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="440" width="460" height="65" rx="10"/>
+<rect x="535" y="440" width="498" height="65" rx="10"/>
+<rect x="1079" y="440" width="490" height="65" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M490 472H533"/>
+<path d="M1033 472H1077"/>
+</g>
+<text x="45" y="469" font-weight="bold">11. σ ≈ 50%</text>
+<text x="45" y="494">Most items qualify</text>
+<text x="550" y="469" font-weight="bold">12. ef = max(100, k/σ)</text>
+<text x="550" y="494">= 200 candidates</text>
+<text x="1094" y="469" font-weight="bold">13. Cost ≈ unfiltered</text>
+<text x="1094" y="494">Recall sampled by σ</text>
+</g></svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<title>H07 a keystroke, a trend and a lagging pipeline, left to right</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="600" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H07 a keystroke, a trend and a lagging pipeline, left to right</text>
+<text x="30" y="78">Practice walkthrough of the answer's section 10. Example data, times and thresholds are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">A. Typing "run"</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="140" width="297" height="90" rx="10"/>
+<rect x="372" y="140" width="251" height="90" rx="10"/>
+<rect x="668" y="140" width="291" height="90" rx="10"/>
+<rect x="1005" y="140" width="251" height="90" rx="10"/>
+<rect x="1301" y="140" width="268" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M327 185H370"/>
+<path d="M623 185H666"/>
+<path d="M959 185H1003"/>
+<path d="M1256 185H1299"/>
+</g>
+<text x="45" y="169" font-weight="bold">1. r, ru, run in 250 ms</text>
+<text x="45" y="194">Send ru (seq 2), run (seq 3)</text>
+<text x="45" y="219">Abort ru</text>
+<text x="387" y="169" font-weight="bold">2. Edge lookup</text>
+<text x="387" y="194">(run, en-US, north, 8)</text>
+<text x="387" y="219">Miss: forward to a pod</text>
+<text x="683" y="169" font-weight="bold">3. prefix["run"]</text>
+<text x="683" y="194">running shoes 0.92</text>
+<text x="683" y="219">running shoes women 0.81</text>
+<text x="1020" y="169" font-weight="bold">4. Trending blend</text>
+<text x="1020" y="194">running vest, score 48</text>
+<text x="1020" y="219">Bounded boost</text>
+<text x="1316" y="169" font-weight="bold">5-6. Respond</text>
+<text x="1316" y="194">Denylist; 8 in ≈1 ms</text>
+<text x="1316" y="219">Client ignores late seq 2</text>
+<text x="30" y="268" font-size="22" font-weight="bold">B. "rain boots" starts trending in window [10:30, 10:40)</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="290" width="275" height="90" rx="10"/>
+<rect x="350" y="290" width="267" height="90" rx="10"/>
+<rect x="663" y="290" width="245" height="90" rx="10"/>
+<rect x="953" y="290" width="277" height="90" rx="10"/>
+<rect x="1275" y="290" width="294" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M305 335H348"/>
+<path d="M617 335H661"/>
+<path d="M908 335H951"/>
+<path d="M1230 335H1273"/>
+</g>
+<text x="45" y="319" font-weight="bold">1. Pre-aggregate</text>
+<text x="45" y="344">Per second at collectors</text>
+<text x="45" y="369">Count + sparse HLL</text>
+<text x="365" y="319" font-weight="bold">2. Estimate hits 150</text>
+<text x="365" y="344">Becomes CANDIDATE</text>
+<text x="365" y="369">Exact counter + HLL</text>
+<text x="678" y="319" font-weight="bold">3. Window closes</text>
+<text x="678" y="344">Stream time &gt; 10:42</text>
+<text x="678" y="369">2-minute grace</text>
+<text x="968" y="319" font-weight="bold">4. Score</text>
+<text x="968" y="344">Baseline 200, count 900</text>
+<text x="968" y="369">700 / 14.5 = 48.3</text>
+<text x="1290" y="319" font-weight="bold">5. TRENDING</text>
+<text x="1290" y="344">≈610 users; safety passes</text>
+<text x="1290" y="369">Pods apply within 1 min</text>
+<text x="30" y="418" font-size="22" font-weight="bold">C. Other queries, and a pipeline 30 minutes behind</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="440" width="334" height="90" rx="10"/>
+<rect x="409" y="440" width="366" height="90" rx="10"/>
+<rect x="820" y="440" width="349" height="90" rx="10"/>
+<rect x="1215" y="440" width="354" height="90" rx="10"/>
+</g>
+<text x="45" y="469" font-weight="bold">air fryer liners</text>
+<text x="45" y="494">40 → 520: score 67.9</text>
+<text x="45" y="519">Trending</text>
+<text x="424" y="469" font-weight="bold">socks</text>
+<text x="424" y="494">3,000 → 3,400: score 7.3</text>
+<text x="424" y="519">Popular, not rising</text>
+<text x="835" y="469" font-weight="bold">Lag reaches 30 min</text>
+<text x="835" y="494">Windows keep edge_ts</text>
+<text x="835" y="519">No spike on drain</text>
+<text x="1230" y="469" font-weight="bold">Version age &gt; 15 min</text>
+<text x="1230" y="494">Hide trending module</text>
+<text x="1230" y="519">Base suggestions serve</text>
+</g></svg>

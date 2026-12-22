@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<title>H06 ranking, degradation and a leak-free training row, left to right</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="600" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H06 ranking, degradation and a leak-free training row, left to right</text>
+<text x="30" y="78">Practice walkthrough of the answer's section 10. Example data, times and thresholds are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">A. Normal ranking: typical 8 ms, p99 about 12 ms (times in ms)</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="140" width="260" height="90" rx="10"/>
+<rect x="335" y="140" width="269" height="90" rx="10"/>
+<rect x="650" y="140" width="298" height="90" rx="10"/>
+<rect x="993" y="140" width="268" height="90" rx="10"/>
+<rect x="1306" y="140" width="263" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M290 185H333"/>
+<path d="M604 185H648"/>
+<path d="M948 185H991"/>
+<path d="M1261 185H1304"/>
+</g>
+<text x="45" y="169" font-weight="bold">1. t = 0</text>
+<text x="45" y="194">Rank: 200 candidates</text>
+<text x="45" y="219">28 ms remaining</text>
+<text x="350" y="169" font-weight="bold">2. t = 0.3</text>
+<text x="350" y="194">Ids to ordinals</text>
+<text x="350" y="219">Local static + fast rows</text>
+<text x="665" y="169" font-weight="bold">3. t = 0.3-6</text>
+<text x="665" y="194">Redis: user, query-item</text>
+<text x="665" y="219">Hedge to a replica at 3 ms</text>
+<text x="1008" y="169" font-weight="bold">4-5. t = 6.5-7.5</text>
+<text x="1008" y="194">200 × 110 matrix, NaN</text>
+<text x="1008" y="219">GBDT scores in ≈1 ms</text>
+<text x="1321" y="169" font-weight="bold">6-7. t = 8, then async</text>
+<text x="1321" y="194">Order + ranking_id</text>
+<text x="1321" y="219">Publish served record</text>
+<text x="30" y="268" font-size="22" font-weight="bold">B. Degraded: query-item store slow, fast features 40 minutes stale</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="290" width="343" height="90" rx="10"/>
+<rect x="418" y="290" width="361" height="90" rx="10"/>
+<rect x="825" y="290" width="354" height="90" rx="10"/>
+<rect x="1224" y="290" width="345" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M373 335H416"/>
+<path d="M779 335H823"/>
+<path d="M1179 335H1222"/>
+</g>
+<text x="45" y="319" font-weight="bold">1. qi get times out</text>
+<text x="45" y="344">Group marked missing</text>
+<text x="45" y="369">No retry: short deadline</text>
+<text x="433" y="319" font-weight="bold">2. ctr_1h older than TTL</text>
+<text x="433" y="344">30-minute TTL</text>
+<text x="433" y="369">NaN + indicator</text>
+<text x="840" y="319" font-weight="bold">3. Score anyway</text>
+<text x="840" y="344">Trained with 5% dropout</text>
+<text x="840" y="369">fallback: groups_missing</text>
+<text x="1239" y="319" font-weight="bold">4. Can't score at all</text>
+<text x="1239" y="344">Model or snapshot bad,</text>
+<text x="1239" y="369">or &lt; 5 ms: fused_order</text>
+<text x="30" y="418" font-size="22" font-weight="bold">C. Training row for rating_avg of v123 (21 Dec, UTC)</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="440" width="280" height="90" rx="10"/>
+<rect x="355" y="440" width="267" height="90" rx="10"/>
+<rect x="668" y="440" width="275" height="90" rx="10"/>
+<rect x="988" y="440" width="275" height="90" rx="10"/>
+<rect x="1309" y="440" width="260" height="90" rx="10"/>
+</g>
+<text x="45" y="469" font-weight="bold">Rows r1, r2</text>
+<text x="45" y="494">r1 10:00, avail 10:05: 4.1</text>
+<text x="45" y="519">r2 11:00, avail 11:02: 4.3</text>
+<text x="370" y="469" font-weight="bold">Late backfill r3</text>
+<text x="370" y="494">Event 10:30, value 3.2</text>
+<text x="370" y="519">Available 22 Dec 09:00</text>
+<text x="683" y="469" font-weight="bold">Impression 10:45</text>
+<text x="683" y="494">Event-time only: r3, leak</text>
+<text x="683" y="519">F1: r1 = 4.1</text>
+<text x="1003" y="469" font-weight="bold">Impression 11:01</text>
+<text x="1003" y="494">Event-time only: r2, leak</text>
+<text x="1003" y="519">F1: r1 = 4.1</text>
+<text x="1324" y="469" font-weight="bold">Labels by ranking_id</text>
+<text x="1324" y="494">Logged values first</text>
+<text x="1324" y="519">F1 for new features</text>
+</g></svg>

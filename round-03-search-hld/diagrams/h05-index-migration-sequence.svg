@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="710" viewBox="0 0 1600 710">
+<title>H05 migration timeline: build, verify, cut over and roll back</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="710" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H05 migration timeline: build, verify, cut over and roll back</text>
+<text x="30" y="78">Practice walkthrough of the answer's section 10. Example data, times and thresholds are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">A. Build and catch up</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="140" width="270" height="90" rx="10"/>
+<rect x="345" y="140" width="269" height="90" rx="10"/>
+<rect x="659" y="140" width="247" height="90" rx="10"/>
+<rect x="951" y="140" width="300" height="90" rx="10"/>
+<rect x="1296" y="140" width="273" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M300 185H343"/>
+<path d="M614 185H657"/>
+<path d="M906 185H949"/>
+<path d="M1251 185H1294"/>
+</g>
+<text x="45" y="169" font-weight="bold">1. Create products_g2</text>
+<text x="45" y="194">New mapping</text>
+<text x="45" y="219">Refresh off, 0 replicas</text>
+<text x="360" y="169" font-weight="bold">2. Record offsets O_s</text>
+<text x="360" y="194">Export snapshot to O_s</text>
+<text x="360" y="219">Tombstones included</text>
+<text x="674" y="169" font-weight="bold">3. Start G2 live sink</text>
+<text x="674" y="194">From O_s, in parallel</text>
+<text x="674" y="219">with the bulk load</text>
+<text x="966" y="169" font-weight="bold">4. Race: variant 44120931</text>
+<text x="966" y="194">Delete v6 lands first</text>
+<text x="966" y="219">Bulk v5 gets 409</text>
+<text x="1311" y="169" font-weight="bold">5-6. Vectors, then gate</text>
+<text x="1311" y="194">E2 coverage 100%</text>
+<text x="1311" y="219">Lag ≤ G1 lag + 5 s</text>
+<text x="30" y="268" font-size="22" font-weight="bold">B. Verify and shadow: G2 still serves nobody</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="290" width="258" height="90" rx="10"/>
+<rect x="333" y="290" width="298" height="90" rx="10"/>
+<rect x="676" y="302" width="244" height="65" rx="10"/>
+<rect x="966" y="290" width="299" height="90" rx="10"/>
+<rect x="1311" y="290" width="258" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M288 335H331"/>
+<path d="M631 335H674"/>
+<path d="M920 334H964"/>
+<path d="M1265 335H1309"/>
+</g>
+<text x="45" y="319" font-weight="bold">Reconcile</text>
+<text x="45" y="344">4,096 bucket hashes</text>
+<text x="45" y="369">match the source</text>
+<text x="348" y="319" font-weight="bold">Offline evaluation</text>
+<text x="348" y="344">NDCG@10 ≥ G1 − 0.5%</text>
+<text x="348" y="369">ANN recall@100 ≥ 0.95</text>
+<text x="691" y="331" font-weight="bold">Golden identifiers</text>
+<text x="691" y="356">100% at rank 1</text>
+<text x="981" y="319" font-weight="bold">Shadow 5%, 2 days</text>
+<text x="981" y="344">Overlap, p99, zero results</text>
+<text x="981" y="369">Eligibility violations 0</text>
+<text x="1326" y="319" font-weight="bold">Shadow is invisible</text>
+<text x="1326" y="344">No cache writes</text>
+<text x="1326" y="369">No impressions</text>
+<text x="30" y="418" font-size="22" font-weight="bold">C. Canary and cutover</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="440" width="364" height="90" rx="10"/>
+<rect x="439" y="440" width="339" height="90" rx="10"/>
+<rect x="823" y="440" width="368" height="90" rx="10"/>
+<rect x="1237" y="440" width="332" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M394 485H437"/>
+<path d="M778 485H821"/>
+<path d="M1191 485H1235"/>
+</g>
+<text x="45" y="469" font-weight="bold">1. canary 1 → 10 → 50%</text>
+<text x="45" y="494">H08 guardrails each step</text>
+<text x="45" y="519">10% and 50% hold ≥ 24 h</text>
+<text x="454" y="469" font-weight="bold">2. Warm G2's cache</text>
+<text x="454" y="494">Top 10k head queries</text>
+<text x="454" y="519">Avoids +43% cold load</text>
+<text x="838" y="469" font-weight="bold">3. default_manifest = 42</text>
+<text x="838" y="494">One versioned write</text>
+<text x="838" y="519">Pods converge in seconds</text>
+<text x="1252" y="469" font-weight="bold">4. Old cursors</text>
+<text x="1252" y="494">Carry manifest_id</text>
+<text x="1252" y="519">Finish on G1 ≤ 10 min</text>
+<text x="30" y="568" font-size="22" font-weight="bold">D. Rollback: a guardrail trips at 50%</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="590" width="259" height="90" rx="10"/>
+<rect x="334" y="590" width="277" height="90" rx="10"/>
+<rect x="656" y="590" width="274" height="90" rx="10"/>
+<rect x="975" y="590" width="246" height="90" rx="10"/>
+<rect x="1267" y="590" width="302" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M289 635H332"/>
+<path d="M611 635H654"/>
+<path d="M930 635H973"/>
+<path d="M1221 635H1265"/>
+</g>
+<text x="45" y="619" font-weight="bold">1. Trip</text>
+<text x="45" y="644">Zero results +0.6 pp</text>
+<text x="45" y="669">in furniture</text>
+<text x="349" y="619" font-weight="bold">2. Switch back</text>
+<text x="349" y="644">canary 0, manifest 41</text>
+<text x="349" y="669">On G1 within a minute</text>
+<text x="671" y="619" font-weight="bold">3. G1 is current</text>
+<text x="671" y="644">Its sink never stopped</text>
+<text x="671" y="669">E1 still deployed</text>
+<text x="990" y="619" font-weight="bold">4. Cursors</text>
+<text x="990" y="644">Invalidated only if</text>
+<text x="990" y="669">G2's data is wrong</text>
+<text x="1282" y="619" font-weight="bold">5. Build G3</text>
+<text x="1282" y="644">Never patch a generation</text>
+<text x="1282" y="669">that served shoppers</text>
+</g></svg>
