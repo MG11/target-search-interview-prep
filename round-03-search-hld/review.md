@@ -144,12 +144,33 @@ The validator's Round 3 checks cover:
 - required files;
 - the 15 sections, route, provenance, follow-ups and close in each answer;
 - diagram embeds and links;
-- 16 SVG and PNG pairs, with PNG sizes;
-- the checklist order and C1–C10 headings;
-- the exact `search-hld` demo output.
+- 16 SVG and PNG pairs, with PNG sizes, and the renderer's own up-to-date check;
+- the checklist order, the start-page heading order and the root and rounds
+  navigation links;
+- C1–C10 headings, each with steps 1–7;
+- the worked numbers 3,334, 5,300, 7.7% and 543,660 bytes;
+- the exact `search-hld` demo output, in the validator and in the practice README.
 
 The tests cover the local [practice module](../practice/search_hld.py): RRF
 fusion, bounded filtered expansion, per-authority version gating, as-of feature
 lookup, Count-Min and Space-Saving, and NDCG, MRR and recall. These are local
 teaching models only. No JVM build, live Kafka, search engine, Redis, load test
 or regional failover was run.
+
+### Results (22 December 2026)
+
+All four commands passed on this branch:
+- `validate_playbook.py`: the 36 earlier answer files, the 17 earlier diagram
+  pairs, every Round 3 check above, five demos with exact output and 38 tests.
+- `unittest`: 38 tests passed, 9 of them for the Round 3 practice module.
+- `render_diagrams.py --check`: "diagrams OK".
+- `git diff --check`: no whitespace errors.
+
+Each Round 3 check was also mutation-tested on a temporary copy. The validator
+rejected a renumbered checklist item, a missing section 15, a route that no
+longer summed to 60 minutes, a missing concept step 7, a stale text diagram, a
+broken SVG link and a changed demo line. The mutation script wasn't committed.
+
+A consistency cross-check found one mismatch: H01 section 14 gave a 15-minute
+cursor TTL, while H01's capacity table and H05 use 10 minutes. Section 14 now
+says 10 minutes.

@@ -1,5 +1,7 @@
 # Additional questions: full bank, not an exact question prediction
 
+> **Update (recorded 21 December 2026):** round 2 is complete. For round 3, start with the [round-3 priority checklist](../round-03-search-hld/README.md#priority-checklist). The note below is kept as round-2 history.
+
 **Your upcoming round 2 is HLD.** Use the [round-2 pack](../rounds/round-2-system-design.md) to prioritize the two full designs and T01-T09, with notification/rate-limiter production HLDs as backup. Coding/JVM/LLD and leadership are separated in the [round index](../rounds/README.md); the historical priorities below are not a round-2 likelihood ranking.
 
 **34 additional standalone answers**, plus the two existing HLDs. Study the priority order, not every file equally. Technical answers use the seven-part concept framework; coding uses Algorithm/Approach/Code/Complexity/Edge Cases; LLD has 12 steps; machine coding has nine; leadership uses fact-safe STAR.

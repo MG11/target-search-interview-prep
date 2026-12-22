@@ -1,5 +1,7 @@
 # Coding and technical track: not the current HLD priority
 
+> **Update (recorded 21 December 2026):** round 2 is complete, and round 3 is expected to be mostly search HLD; start with the [round-3 pack](../round-03-search-hld/README.md). The sentence below is kept as round-2 history.
+
 Your upcoming round 2 is confirmed as HLD. This track preserves the other technical preparation without claiming it was your round 1 or will be a particular later round.
 
 | Interview type | Existing answers | Practice outcome |

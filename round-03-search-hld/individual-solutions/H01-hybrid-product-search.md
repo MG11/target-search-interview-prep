@@ -437,7 +437,7 @@ handled in depth in [H04](H04-distributed-serving.md).
   checkout revalidates price and stock authoritatively.
 - **Snapshot isolation per request:** the API resolves the generation alias once
   and pins it in the cursor. The previous generation stays readable for at least
-  the 15-minute cursor TTL after a cutover.
+  the 10-minute cursor TTL after a cutover.
 - **Replication:** engine primary-replica replication within a region. Each
   region indexes independently from the event log, so there is no cross-region
   synchronous dependency on the read path.
