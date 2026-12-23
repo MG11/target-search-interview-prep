@@ -19,6 +19,38 @@ discovery queries, such as "comfy couch for small apartment". It combines
 lexical and vector retrieval and enforces eligibility. It also supports facets,
 sorting and pagination.
 
+## Prerequisites
+
+Have these ready before the 60-minute route. They are background, not
+dependencies: the answer below stands alone. Do the self-check first and open a
+link only for a question you can't answer in about a minute.
+
+| Prerequisite | Type | Why this answer needs it |
+|---|---|---|
+| [Round 3 HLD framework](../framework.md) | Method | The time boxes and 15-section flow every answer follows |
+| [C1 Postings lists and analyzers](../concepts.md#c1-postings-lists-and-analyzers) | Concept | The identifier route and the analyzed text fields behind the lexical branch |
+| [C2 BM25 scoring](../concepts.md#c2-bm25-scoring) | Concept | Lexical relevance, and why its raw scores can't be added to vector scores |
+| [C3 Embeddings, similarity and ANN indexes](../concepts.md#c3-embeddings-similarity-and-ann-indexes) | Concept | The semantic branch, its recall floor and its memory cost |
+| [C4 Reciprocal rank fusion](../concepts.md#c4-reciprocal-rank-fusion) | Concept | Merging the lexical and vector lists before reranking |
+| [C5 Facets and bitmaps](../concepts.md#c5-facets-and-bitmaps) | Concept | Eligibility filters and facet counts |
+| [T01 How a search engine works](../../questions/T01-search-fundamentals.md) | Refresher | An inverted index versus a SQL scan |
+| [T02 Lexical plus vector search](../../questions/T02-hybrid-search.md) | Refresher | Hybrid retrieval in short form |
+| [Product search HLD](../../01-product-search.md) | Refresher | The repo's earlier product-search design, a familiar starting point |
+
+**Hands-on:** from the repo root, run `python3 -m practice.demo search-hld`. The
+`rrf:` line reproduces this answer's fusion table
+([what each line shows](../../practice/README.md)).
+
+**Self-check**
+
+1. Why should a pasted SKU never depend on the vector branch?
+   ([C1](../concepts.md#c1-postings-lists-and-analyzers))
+2. Why fuse the lexical and vector lists by rank instead of adding BM25 and
+   cosine scores? ([C2](../concepts.md#c2-bm25-scoring),
+   [C4](../concepts.md#c4-reciprocal-rank-fusion))
+3. Why is a selected facet counted without its own filter?
+   ([C5](../concepts.md#c5-facets-and-bitmaps))
+
 ## 60-minute interview route
 
 | Minutes | Sections | Conversation |

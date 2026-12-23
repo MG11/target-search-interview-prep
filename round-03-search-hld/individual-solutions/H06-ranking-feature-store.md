@@ -28,6 +28,37 @@ correct training data, batch the reads, handle stale and missing features and
 hot keys, version features and models, and define the fallback when features
 are unavailable.
 
+## Prerequisites
+
+Have these ready before the 60-minute route. They are background, not
+dependencies: the answer below stands alone. Do the self-check first and open a
+link only for a question you can't answer in about a minute.
+
+| Prerequisite | Type | Why this answer needs it |
+|---|---|---|
+| [H01 Hybrid product search](H01-hybrid-product-search.md) | Earlier answer | The reranker whose features this store serves |
+| [H04 Distributed serving](H04-distributed-serving.md) | Earlier answer | The deadline the batched feature read must fit, and the degrade rules when it can't |
+| [C7 Kafka ordering, offsets and transactions](../concepts.md#c7-kafka-ordering-offsets-and-transactions) | Concept | Streaming feature updates, keying, hot keys and replay |
+| [C9 Resilience patterns](../concepts.md#c9-resilience-patterns) | Concept | Timeouts, bulkheads and the fallback when features are missing |
+| [C10 Ranking and retrieval metrics](../concepts.md#c10-ranking-and-retrieval-metrics) | Concept | Offline metrics and online guardrails for a new feature or model version |
+| [T06 Search caching and Redis failure](../../questions/T06-redis.md) | Refresher | TTL semantics, stampedes and Redis loss in the online path |
+| [T04 Kafka Streams, joins, windows and late events](../../questions/T04-kafka-streams.md) | Refresher | Windowed aggregates and late events behind streaming features |
+| [Feast: point-in-time joins](https://docs.feast.dev/getting-started/concepts/point-in-time-joins) | Official docs | Feature TTL anchored to the historical entity timestamp |
+
+**Hands-on:** from the repo root, run `python3 -m practice.demo search-hld`. The
+`as-of:` line shows the late-backfill leakage example
+([what each line shows](../../practice/README.md)).
+
+**Self-check**
+
+1. In a point-in-time join, what timestamp is a feature's TTL measured from?
+   ([Feast](https://docs.feast.dev/getting-started/concepts/point-in-time-joins))
+2. A backfill writes a value with event time 10:30 that became available only
+   the next day. Why must a 10:45 impression's training row not see it?
+   ([practice guide](../../practice/README.md))
+3. The feature store misses its deadline. Does ranking wait, fail or fall back,
+   and why? ([C9](../concepts.md#c9-resilience-patterns))
+
 ## 60-minute interview route
 
 | Minutes | Sections | Conversation |

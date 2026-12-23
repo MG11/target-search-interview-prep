@@ -27,6 +27,32 @@ Design deadline propagation, fan-out and merge, JVM cancellation, isolation,
 partial versus mandatory failures, cache loss and slow channels. Then explain
 how you would lead a P0.
 
+## Prerequisites
+
+Have these ready before the 60-minute route. They are background, not
+dependencies: the answer below stands alone. Do the self-check first and open a
+link only for a question you can't answer in about a minute.
+
+| Prerequisite | Type | Why this answer needs it |
+|---|---|---|
+| [H01 Hybrid product search](H01-hybrid-product-search.md) | Earlier answer | The lexical, ANN and reranking calls this answer fans out under one deadline |
+| [C8 JVM concurrency and cancellation](../concepts.md#c8-jvm-concurrency-and-cancellation) | Concept | Deadline propagation, cooperative cancellation and bounded executors |
+| [C9 Resilience patterns](../concepts.md#c9-resilience-patterns) | Concept | Tail amplification, bulkheads, breakers, retries, hedging and failure classes |
+| [T08 p99 doubles: diagnose and degrade](../../questions/T08-tail-latency.md) | Refresher | Tail-latency diagnosis and safe degradation |
+| [J02 Executors and CompletableFuture](../../questions/J02-jvm-concurrency.md) | Refresher | How executors and futures shape request latency |
+| [T06 Search caching and Redis failure](../../questions/T06-redis.md) | Refresher | Cache loss, stampedes and request coalescing |
+| [B03 Production incident](../../questions/B03-incident.md) and [leadership track](../../rounds/leadership.md) | Own experience | Prepare your own real incident for the P0 drill; nothing is invented here |
+
+**Self-check**
+
+1. A request fans out to eight shards, each slow on 1% of calls. Roughly what
+   share of requests waits on at least one slow call?
+   ([C9](../concepts.md#c9-resilience-patterns))
+2. Does `CompletableFuture.cancel(true)` stop the remote work? What actually
+   does? ([C8](../concepts.md#c8-jvm-concurrency-and-cancellation))
+3. When do you send a hedged request, and what caps its extra load?
+   ([C9](../concepts.md#c9-resilience-patterns))
+
 ## 60-minute interview route
 
 | Minutes | Sections | Conversation |

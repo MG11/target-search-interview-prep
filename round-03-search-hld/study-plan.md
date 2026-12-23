@@ -31,10 +31,18 @@ them. Then C5, C7 and C6 for filters and indexing; C8 and C9 for serving; and
 C10 for evaluation. Each one is a short seven-part answer in
 [concepts.md](concepts.md).
 
+**Prerequisites:** each answer has a `## Prerequisites` section, linked from its
+checklist item. It holds a table of the concepts, refreshers and earlier answers
+it relies on, plus a three-question self-check. The table is background, not a
+reading list to finish first. Answer the self-check aloud at the start of the
+study pass. Open a linked page only for a question you miss, and when time is
+short read just its step 7, "Interview answer".
+
 ## Two kinds of session
 
 - **Study pass, 60 minutes for one answer:**
-  - 10 minutes: read the route table and sections 1–4 aloud.
+  - 10 minutes: answer the prerequisites self-check aloud (about 3 minutes),
+    then read the route table and sections 1–4 aloud.
   - 25 minutes: redraw both diagrams from memory, then compare them with the
     PNGs.
   - 15 minutes: answer the follow-up list aloud without looking.

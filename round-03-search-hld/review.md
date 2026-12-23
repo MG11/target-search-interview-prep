@@ -148,6 +148,9 @@ The validator's Round 3 checks cover:
 - the checklist order, the start-page heading order and the root and rounds
   navigation links;
 - C1–C10 headings, each with steps 1–7;
+- a `## Prerequisites` section directly before each answer's route. Each one
+  links at least one concept, links only lower-numbered answers and ends with a
+  three-question self-check. Each checklist item links to its answer's section;
 - the worked numbers 3,334, 5,300, 7.7% and 543,660 bytes;
 - the exact `search-hld` demo output, in the validator and in the practice README.
 
@@ -174,3 +177,27 @@ broken SVG link and a changed demo line. The mutation script wasn't committed.
 A consistency cross-check found one mismatch: H01 section 14 gave a 15-minute
 cursor TTL, while H01's capacity table and H05 use 10 minutes. Section 14 now
 says 10 minutes.
+
+### Prerequisites added (23 December 2026)
+
+Each answer now has a `## Prerequisites` section: a table of the concepts,
+root-question refreshers and earlier answers it relies on, an optional hands-on
+demo line and a three-question self-check. Each checklist item links to its
+answer's section, and the study plan opens every study pass with the self-check.
+
+Before the sections were written, each link target and each self-check answer
+was checked against the page it links to. The two official-doc rows are the same
+Elastic and Feast pages listed as R3-S14, R3-S15 and R3-S16 in
+[sources.md](sources.md#official-and-public-engineering-context). They are
+context only, not interview evidence.
+
+All four commands above passed again. On temporary copies, the new checks
+rejected each of these mutations:
+- a link to a later answer;
+- a self-check with only two questions;
+- a section with no concept link;
+- the section moved after the route;
+- the section removed;
+- checklist prerequisites out of order;
+- a dropped checklist bullet;
+- a broken `#prerequisites` anchor.

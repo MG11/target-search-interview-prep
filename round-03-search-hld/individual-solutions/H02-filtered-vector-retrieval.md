@@ -23,6 +23,37 @@ neighbours, but only 3 satisfy the filters. Design retrieval that returns a
 full, relevant and eligible page within the latency budget, or says honestly
 why it cannot.
 
+## Prerequisites
+
+Have these ready before the 60-minute route. They are background, not
+dependencies: the answer below stands alone. Do the self-check first and open a
+link only for a question you can't answer in about a minute.
+
+| Prerequisite | Type | Why this answer needs it |
+|---|---|---|
+| [H01 Hybrid product search](H01-hybrid-product-search.md) | Earlier answer | The retrieval branches and eligibility rules this answer makes filter-aware |
+| [C3 Embeddings, similarity and ANN indexes](../concepts.md#c3-embeddings-similarity-and-ann-indexes) | Concept | HNSW and ScaNN search parameters, and why recall is a floor |
+| [C5 Facets and bitmaps](../concepts.md#c5-facets-and-bitmaps) | Concept | Bitmap ANDs count the eligible set that picks the retrieval strategy |
+| [C10 Ranking and retrieval metrics](../concepts.md#c10-ranking-and-retrieval-metrics) | Concept | Recall against exact search, the yardstick for a fair benchmark |
+| [T02 Lexical plus vector search](../../questions/T02-hybrid-search.md) | Refresher | ANN recall against an exact baseline |
+| [Elastic: filtered kNN search](https://www.elastic.co/docs/solutions/search/vector/knn/filtered-knn-search) and [kNN overview](https://www.elastic.co/docs/solutions/search/vector/knn) | Official docs | One engine's documented pre- versus post-filtering; not a guarantee for other engines |
+
+**Hands-on:** from the repo root, run `python3 -m practice.demo search-hld`. The
+three `filtered` lines show the bounded expansion ladder, the exact fallback and
+an honest underfill ([what each line shows](../../practice/README.md)).
+
+**Self-check**
+
+1. Why does the size of the eligible set decide between filter-aware ANN,
+   post-filtering and exact scoring?
+   ([C5](../concepts.md#c5-facets-and-bitmaps),
+   [C3](../concepts.md#c3-embeddings-similarity-and-ann-indexes))
+2. In Elastic's documented example, which filter is pre-filtering and which is
+   post-filtering? ([C3](../concepts.md#c3-embeddings-similarity-and-ann-indexes))
+3. Why compare HNSW and ScaNN at the same filtered recall rather than with
+   matching parameters? ([C3](../concepts.md#c3-embeddings-similarity-and-ann-indexes),
+   [C10](../concepts.md#c10-ranking-and-retrieval-metrics))
+
 ## 60-minute interview route
 
 | Minutes | Sections | Conversation |

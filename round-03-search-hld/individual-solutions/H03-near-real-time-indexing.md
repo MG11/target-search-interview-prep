@@ -21,6 +21,38 @@ independent authoritative systems. Keep a search index fresh within seconds,
 correct under duplicate, late and out-of-order events, deletes, crashes and
 replays, and rebuildable without downtime.
 
+## Prerequisites
+
+Have these ready before the 60-minute route. They are background, not
+dependencies: the answer below stands alone. Do the self-check first and open a
+link only for a question you can't answer in about a minute.
+
+| Prerequisite | Type | Why this answer needs it |
+|---|---|---|
+| [H01 Hybrid product search](H01-hybrid-product-search.md) | Earlier answer | The searchable document and eligibility fields this pipeline keeps fresh |
+| [C7 Kafka ordering, offsets and transactions](../concepts.md#c7-kafka-ordering-offsets-and-transactions) | Concept | Per-partition order, keying by item ID, and where exactly-once stops |
+| [C6 Refresh, flush and segment merges](../concepts.md#c6-refresh-flush-and-segment-merges) | Concept | When an index write becomes searchable, and what frequent updates cost |
+| [T03 Crash after indexing, before commit](../../questions/T03-kafka-correctness.md) | Refresher | Replay after an external sink write, with versions and tombstones |
+| [T04 Kafka Streams, joins, windows and late events](../../questions/T04-kafka-streams.md) | Refresher | Stream-table joins, state stores and late events |
+| [T05 Consumer lag during a sale](../../questions/T05-consumer-lag.md) | Refresher | Lag arithmetic and why more consumers may not help |
+| [D01 Malformed input and stale indexing updates](../../questions/D01-ingestion-review.md) | Refresher | A code-level review of the same stale-update risk |
+
+**Hands-on:** from the repo root, run `python3 -m practice.demo search-hld`. The
+`gate:` line replays this answer's nine out-of-order events through the version
+gate ([what each line shows](../../practice/README.md)).
+
+**Self-check**
+
+1. Kafka orders events within a partition. What do you key by, and what order
+   does that still not give you across catalog, price and inventory?
+   ([C7](../concepts.md#c7-kafka-ordering-offsets-and-transactions))
+2. A consumer writes to the index and crashes before committing its offset.
+   What happens on restart, and why is it harmless?
+   ([T03](../../questions/T03-kafka-correctness.md),
+   [C7](../concepts.md#c7-kafka-ordering-offsets-and-transactions))
+3. After a successful index write, what decides when search can see it?
+   ([C6](../concepts.md#c6-refresh-flush-and-segment-merges))
+
 ## 60-minute interview route
 
 | Minutes | Sections | Conversation |

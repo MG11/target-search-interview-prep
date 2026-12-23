@@ -154,6 +154,16 @@ def validate_round_three() -> None:
         for stem in stems:
             assert f"(../diagrams/{stem}.svg)" in text, (path, stem)
         embedded.update(stems)
+        assert text.count("## Prerequisites\n") == 1, path
+        before, after = text.split("## Prerequisites\n", 1)
+        prerequisites, _, following = after.partition("\n## ")
+        assert following.startswith("60-minute interview route\n"), path
+        assert "## 60-minute interview route" not in before, path
+        assert "](../concepts.md#c" in prerequisites, path
+        own = int(path.name[2])
+        assert all(int(n) < own for n in re.findall(r"\]\(H0(\d)-", prerequisites)), path
+        checks = prerequisites.split("**Self-check**\n", 1)[1]
+        assert re.findall(r"^(\d)\. ", checks, re.M) == ["1", "2", "3"], path
 
     readme = (round_dir / "README.md").read_text()
     headings = ("## Priority checklist", "## Fundamentals to refresh",
@@ -164,6 +174,12 @@ def validate_round_three() -> None:
         r"^- \[ \] \*\*(\d)\. \[[^\]]+\]\(individual-solutions/(H0\d)-", readme, re.M,
     )
     assert checklist == [(str(n), f"H0{n}") for n in range(1, 9)], checklist
+    prerequisite_links = re.findall(
+        r"^  - Prerequisites \(\[full list and self-check\]"
+        r"\(individual-solutions/(H0\d)-[a-z0-9-]+\.md#prerequisites\)\):",
+        readme, re.M,
+    )
+    assert prerequisite_links == [f"H0{n}" for n in range(1, 9)], prerequisite_links
     for nav, link in (("README.md", "round-03-search-hld/README.md#priority-checklist"),
                       ("rounds/README.md", "../round-03-search-hld/README.md#priority-checklist")):
         assert f"]({link})" in (ROOT / nav).read_text(), nav
@@ -200,7 +216,7 @@ def validate_round_three() -> None:
     assert 100 + 400 + 1600 + 3200 == 5300
     assert round(1 - 0.99 ** 8, 3) == 0.077
     assert math.ceil(math.e / 1e-4) * 5 * 4 == 543_660
-    print("Round 3: 8 HLDs, checklist order, C1-C10, 16 SVG/PNG pairs, renderer and arithmetic valid")
+    print("Round 3: 8 HLDs with prerequisites, checklist order, C1-C10, 16 SVG/PNG pairs, renderer and arithmetic valid")
 
 
 def validate_demos() -> None:
