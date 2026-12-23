@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<title>H07 autocomplete and trending: precomputed prefixes plus a live overlay</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="600" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H07 autocomplete and trending: precomputed prefixes plus a live overlay</text>
+<text x="30" y="78">Original interview design. All traffic, policies and technologies are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">Serving: one keystroke, about 1 ms of server time</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="140" width="402" height="90" rx="10"/>
+<rect x="477" y="140" width="332" height="90" rx="10"/>
+<rect x="854" y="140" width="333" height="90" rx="10"/>
+<rect x="1233" y="140" width="336" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M432 185H475"/>
+<path d="M809 185H852"/>
+<path d="M1187 185H1231"/>
+</g>
+<text x="45" y="169" font-weight="bold">Client</text>
+<text x="45" y="194">Debounce, sequence numbers</text>
+<text x="45" y="219">Abort stale requests</text>
+<text x="492" y="169" font-weight="bold">CDN edge cache</text>
+<text x="492" y="194">Global responses only</text>
+<text x="492" y="219">Prefix, locale, region</text>
+<text x="869" y="169" font-weight="bold">Suggest pods</text>
+<text x="869" y="194">Prefix table in memory</text>
+<text x="869" y="219">Trending trie merge</text>
+<text x="1248" y="169" font-weight="bold">Denylist + respond</text>
+<text x="1248" y="194">Blocked texts removed</text>
+<text x="1248" y="219">8 suggestions</text>
+<text x="30" y="258" font-size="16">Personalized requests bypass the shared edge cache. Pods load the daily generation and trending.v1 from the lanes below.</text>
+<text x="30" y="288" font-size="22" font-weight="bold">Trending: event-time windows on Kafka Streams</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="310" width="302" height="90" rx="10"/>
+<rect x="377" y="310" width="250" height="90" rx="10"/>
+<rect x="673" y="310" width="269" height="90" rx="10"/>
+<rect x="988" y="310" width="281" height="90" rx="10"/>
+<rect x="1314" y="310" width="255" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M332 355H375"/>
+<path d="M627 355H671"/>
+<path d="M942 355H986"/>
+<path d="M1269 355H1312"/>
+</g>
+<text x="45" y="339" font-weight="bold">Edge collectors</text>
+<text x="45" y="364">edge_ts, PII + bot filter</text>
+<text x="45" y="389">Per-second pre-aggregation</text>
+<text x="392" y="339" font-weight="bold">Kafka</text>
+<text x="392" y="364">Keyed by query_hash</text>
+<text x="392" y="389">Count + sparse HLL</text>
+<text x="688" y="339" font-weight="bold">Windowed counting</text>
+<text x="688" y="364">10-minute event time</text>
+<text x="688" y="389">Sketch, then candidates</text>
+<text x="1003" y="339" font-weight="bold">Scorer</text>
+<text x="1003" y="364">Count ≥ 200, users ≥ 110</text>
+<text x="1003" y="389">Ratio ≥ 3; score ≥ 8</text>
+<text x="1329" y="339" font-weight="bold">trending.v1</text>
+<text x="1329" y="364">Versioned; pods apply</text>
+<text x="1329" y="389">within a minute</text>
+<text x="30" y="438" font-size="22" font-weight="bold">Daily build: privacy floor, scoring and safety</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="472" width="357" height="65" rx="10"/>
+<rect x="432" y="460" width="379" height="90" rx="10"/>
+<rect x="857" y="472" width="308" height="65" rx="10"/>
+<rect x="1211" y="460" width="358" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M387 504H430"/>
+<path d="M811 505H855"/>
+<path d="M1165 504H1209"/>
+</g>
+<text x="45" y="501" font-weight="bold">Query log</text>
+<text x="45" y="526">Lakehouse, normalized</text>
+<text x="447" y="489" font-weight="bold">Spark build</text>
+<text x="447" y="514">Floor: 50 users in 30 days</text>
+<text x="447" y="539">Score, safety, top-10</text>
+<text x="872" y="501" font-weight="bold">Validator</text>
+<text x="872" y="526">Gates publication</text>
+<text x="1226" y="489" font-weight="bold">Object storage</text>
+<text x="1226" y="514">Generation registry</text>
+<text x="1226" y="539">Pods swap generations</text>
+</g></svg>

@@ -1,5 +1,7 @@
 # Final-day cheat sheet
 
+> **Update (recorded 21 December 2026):** round 2 is complete. For round 3, use the [round-3 priority checklist](round-03-search-hld/README.md#priority-checklist) and its [final-day sheet](round-03-search-hld/final-day.md). The note below is kept as round-2 history.
+
 **For your upcoming round 2, use the [HLD pack](rounds/round-2-system-design.md).** Focus on the two full designs, diagrams and correctness/latency follow-ups. Coding/JVM and broad STAR reminders below belong to separate tracks unless the format changes.
 
 ## Your Lead signal

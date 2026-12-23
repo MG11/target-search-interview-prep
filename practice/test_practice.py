@@ -1,5 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
 from itertools import product
+import math
 from threading import Event
 import unittest
 
@@ -10,6 +12,10 @@ from practice.algorithms import (
 from practice.ingestion import ParseIssue, ProductEvent, VersionedIndex, parse_events
 from practice.notifications import Channel, NotificationService, RecordingSender, State
 from practice.rate_limiter import LimiterCapacityError, TokenBucketLimiter
+from practice.search_hld import (
+    CountMinSketch, ProjectionGate, SpaceSaving, as_of_value, bounded_filtered_search, dcg,
+    mean_reciprocal_rank, ndcg, recall_at_k, reciprocal_rank, rrf_fuse,
+)
 
 
 class AlgorithmTests(unittest.TestCase):
@@ -320,6 +326,165 @@ class NotificationTests(unittest.TestCase):
                 release.set()
             self.assertEqual(future.result(timeout=2).state, State.ACCEPTED)
         self.assertEqual(sender.calls, 1)
+
+
+class SearchHldTests(unittest.TestCase):
+    ANN_ORDER = [f"d{number:05d}" for number in range(10_000)]
+
+    @staticmethod
+    def eligible(doc_id):
+        return int(doc_id[1:]) % 33 == 32
+
+    def exact(self):
+        return [doc_id for doc_id in self.ANN_ORDER if self.eligible(doc_id)]
+
+    def test_rrf_worked_example_ties_duplicates_and_collapse(self):
+        lists = [["A", "B"], ["C", "v2", "v3", "v4", "A"]]
+        fused = rrf_fuse(lists)
+        self.assertEqual([doc for doc, _ in fused[:3]], ["A", "C", "B"])
+        self.assertAlmostEqual(fused[0][1], 1 / 61 + 1 / 65)
+        self.assertEqual(fused[2:4], [("B", 1 / 62), ("v2", 1 / 62)])
+        self.assertEqual(rrf_fuse([["A", "A", "B"]]), [("A", 1 / 61), ("B", 1 / 63)])
+        self.assertAlmostEqual(dict(rrf_fuse([["A"], ["B"]], weights=[1, 0.5]))["B"], 0.5 / 61)
+        collapsed = rrf_fuse(lists, parent_of={"A": "P1", "C": "P1"})
+        self.assertEqual([doc for doc, _ in collapsed], ["A", "B", "v2", "v3", "v4"])
+        for kwargs in ({"k": 0}, {"k": True}, {"weights": [1]}, {"weights": [1, 0]},
+                       {"weights": [1, math.nan]}):
+            with self.assertRaises(ValueError):
+                rrf_fuse(lists, **kwargs)
+
+    def test_bounded_expansion_ladder_fallback_and_underfill(self):
+        page = bounded_filtered_search(self.ANN_ORDER, self.eligible, 24)
+        self.assertEqual((page.strategy, len(page.hits), page.examined, page.eligible_found,
+                          page.underfilled), ("bounded_expansion", 24, 2_100, 48, False))
+        rerank = bounded_filtered_search(self.ANN_ORDER, self.eligible, 100,
+                                         exact_filtered=lambda: ["d00000", *self.exact()])
+        self.assertEqual((rerank.strategy, len(rerank.hits), rerank.examined,
+                          rerank.eligible_found, rerank.underfilled),
+                         ("exact_filtered", 100, 5_300, 303, False))
+        short = bounded_filtered_search(self.ANN_ORDER, self.eligible, 100)
+        self.assertEqual((short.strategy, len(short.hits), short.examined, short.underfilled),
+                         ("bounded_expansion", 96, 5_300, True))
+        for result in (page, rerank, short):
+            self.assertTrue(all(self.eligible(doc_id) for doc_id in result.hits))
+
+    def test_bounded_expansion_deadline_cap_exhaustion_and_validation(self):
+        ticks = iter([True, True, False])
+
+        def exact_must_not_run():
+            raise AssertionError("no exact fallback after the deadline")
+
+        late = bounded_filtered_search(self.ANN_ORDER, self.eligible, 100,
+                                       exact_filtered=exact_must_not_run,
+                                       has_time=lambda: next(ticks))
+        self.assertEqual((len(late.hits), late.examined, late.underfilled), (12, 500, True))
+        capped = bounded_filtered_search(self.ANN_ORDER, self.eligible, 100, max_k_per_round=1_000)
+        self.assertEqual((len(capped.hits), capped.examined, capped.underfilled), (12, 500, True))
+        small = bounded_filtered_search(self.ANN_ORDER[:150], self.eligible, 10)
+        self.assertEqual((len(small.hits), small.examined, small.underfilled), (4, 250, True))
+        for kwargs in ({"need": 0}, {"need": 5, "ladder": ()}, {"need": 5, "ladder": (400, 100)},
+                       {"need": 5, "ladder": (100, 100)}, {"need": 5, "max_k_per_round": 0}):
+            with self.assertRaises(ValueError):
+                bounded_filtered_search(self.ANN_ORDER, self.eligible, **kwargs)
+
+    def test_gate_out_of_order_streams_match_h03(self):
+        gate = ProjectionGate()
+        events = [
+            ("inventory", (3, 918273), "S042", False, ("applied", "HELD", None)),
+            ("price", (1, 5120), "", False, ("applied", "HELD", None)),
+            ("catalog", (2, 88), "", False, ("applied", "VISIBLE", 1)),
+            ("catalog", (2, 90), "", False, ("applied", "VISIBLE", 2)),
+            ("catalog", (2, 89), "", False, ("stale", "VISIBLE", None)),
+            ("price", (1, 5120), "", False, ("duplicate", "VISIBLE", None)),
+            ("catalog", (2, 91), "", True, ("applied", "TOMBSTONED", 3)),
+            ("inventory", (3, 918300), "S042", False, ("applied", "TOMBSTONED", None)),
+            ("catalog", (2, 95), "", False, ("applied", "VISIBLE", 4)),
+        ]
+        for authority, version, scope, deleted, expected in events:
+            result = gate.apply("V123", authority, version, scope=scope, deleted=deleted)
+            self.assertEqual((result.decision, result.state, result.emitted_seq), expected)
+
+    def test_gate_tombstone_dominance_scopes_and_validation(self):
+        gate = ProjectionGate()
+        self.assertEqual(gate.state("V9"), "ABSENT")
+        self.assertIsNone(gate.apply("V9", "catalog", (2, 91), deleted=True).emitted_seq)
+        self.assertEqual(gate.apply("V9", "catalog", (2, 88)).decision, "stale")
+        self.assertEqual(gate.apply("V9", "catalog", (2, 91), deleted=True).decision, "duplicate")
+        self.assertEqual(gate.apply("V9", "price", (1, 1)).state, "TOMBSTONED")
+        self.assertEqual(gate.apply("V9", "inventory", (3, 10), scope="S042").decision, "applied")
+        self.assertEqual(gate.apply("V9", "inventory", (3, 5), scope="S043").decision, "applied")
+        self.assertEqual(gate.apply("V9", "inventory", (3, 5), scope="S042").decision, "stale")
+        relisted = gate.apply("V9", "catalog", (3, 0))
+        self.assertEqual((relisted.state, relisted.emitted_seq), ("VISIBLE", 1))
+        for args, kwargs in ((("price", (4, 1)), {"deleted": True}), (("price", (1,)), {}),
+                             (("price", (-1, 2)), {}), (("price", (1, True)), {}),
+                             (("price", [5, 1]), {}), (("", (5, 1)), {})):
+            with self.assertRaises(ValueError):
+                gate.apply("V9", *args, **kwargs)
+
+    def test_as_of_excludes_late_backfill_and_applies_ttl(self):
+        hour, minute, week = 3_600, 60, 7 * 86_400
+        rows = [(10 * hour, 10 * hour + 5 * minute, 4.1),
+                (11 * hour, 11 * hour + 2 * minute, 4.3),
+                (10 * hour + 30 * minute, 33 * hour, 3.2)]
+        self.assertEqual(as_of_value(rows, 10 * hour + 45 * minute, week), 4.1)
+        self.assertEqual(as_of_value(rows, 11 * hour + minute, week), 4.1)
+        self.assertEqual(as_of_value(rows, 12 * hour, week), 4.3)
+        self.assertEqual(as_of_value(rows, 33 * hour + 30 * minute, week), 4.3)
+        self.assertIsNone(as_of_value(rows, 10 * hour + 4 * minute, week))
+        self.assertIsNone(as_of_value(rows, 12 * hour, 30 * minute))
+        with self.assertRaises(ValueError):
+            as_of_value(rows, 12 * hour, -1)
+
+    def test_count_min_dimensions_and_never_undercounts(self):
+        sketch = CountMinSketch(0.0001, math.exp(-5))
+        self.assertEqual((sketch.width, sketch.depth), (27_183, 5))
+        self.assertEqual(CountMinSketch(0.00001, math.exp(-5)).width, 271_829)
+        small = CountMinSketch(0.05, 0.01)
+        truth = Counter(f"q{number * number % 300}" for number in range(2_000))
+        for key, count in truth.items():
+            small.add(key, count)
+        self.assertEqual(small.total, 2_000)
+        self.assertTrue(all(small.estimate(key) >= count for key, count in truth.items()))
+        for epsilon, delta in ((0, 0.1), (0.1, 1), (1, 0.1)):
+            with self.assertRaises(ValueError):
+                CountMinSketch(epsilon, delta)
+        with self.assertRaises(ValueError):
+            small.add("q1", 0)
+
+    def test_space_saving_guarantee_and_error_bound(self):
+        heavy = SpaceSaving(4)
+        stream = ["tv" if number % 10 in (0, 2, 4, 6) else
+                  "lego" if number % 10 in (1, 3, 5) else f"q{number}"
+                  for number in range(100)]
+        for key in stream:
+            heavy.add(key)
+        truth = Counter(stream)
+        kept = {key: (count, error) for key, count, error in heavy.top(4)}
+        self.assertEqual(heavy.total, 100)
+        self.assertLessEqual({"tv", "lego"}, set(kept))
+        for key, (count, error) in kept.items():
+            self.assertLessEqual(count - error, truth[key])
+            self.assertLessEqual(truth[key], count)
+        self.assertEqual(heavy.top(1), [("tv", 40, 0)])
+        with self.assertRaises(ValueError):
+            SpaceSaving(0)
+
+    def test_ranking_metrics_worked_examples_and_bounds(self):
+        judged = [3, 3, 2, 1, 0]
+        self.assertAlmostEqual(dcg([3, 2, 0], 3), 8.8928, places=4)
+        self.assertEqual([round(ndcg(grades, judged, 3), 4) for grades in
+                          ([3, 2, 0], [3, 3, 0], [0, 3, 1])], [0.6885, 0.8839, 0.3806])
+        self.assertEqual(ndcg([0, 0], [0, 0], 2), 0.0)
+        self.assertAlmostEqual(mean_reciprocal_rank([[2, 0], [0, 3], [1, 0, 2]]), 11 / 18)
+        self.assertEqual(reciprocal_rank([1, 1, 0]), 0.0)
+        self.assertAlmostEqual(recall_at_k(["E", "A", "X"], ["E", "A", "D"], 3), 2 / 3)
+        self.assertEqual(recall_at_k(["A", "B"], ["A"], 3), 1.0)
+        self.assertEqual(recall_at_k([], [], 3), 1.0)
+        for call in (lambda: dcg([3], 0), lambda: recall_at_k([], [], True),
+                     lambda: mean_reciprocal_rank([])):
+            with self.assertRaises(ValueError):
+                call()
 
 
 if __name__ == "__main__":

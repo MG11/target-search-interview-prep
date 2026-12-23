@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<title>H03 out-of-order streams and crash replay, left to right</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="600" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H03 out-of-order streams and crash replay, left to right</text>
+<text x="30" y="78">Practice walkthrough of the answer's section 10. Example data, times and thresholds are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">A. Variant V123: independent streams arrive out of order</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="140" width="258" height="90" rx="10"/>
+<rect x="333" y="140" width="289" height="90" rx="10"/>
+<rect x="667" y="140" width="294" height="90" rx="10"/>
+<rect x="1006" y="140" width="258" height="90" rx="10"/>
+<rect x="1309" y="140" width="260" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M288 185H331"/>
+<path d="M622 185H665"/>
+<path d="M961 185H1004"/>
+<path d="M1264 185H1307"/>
+</g>
+<text x="45" y="169" font-weight="bold">1-2. Stock, then price</text>
+<text x="45" y="194">No catalog yet</text>
+<text x="45" y="219">HELD: nothing emitted</text>
+<text x="348" y="169" font-weight="bold">3-4. Catalog (2,88), (2,90)</text>
+<text x="348" y="194">VISIBLE</text>
+<text x="348" y="219">Emit seq 1, then seq 2</text>
+<text x="682" y="169" font-weight="bold">5-6. Late (2,89), dup price</text>
+<text x="682" y="194">Older or equal: drop</text>
+<text x="682" y="219">Metrics count both</text>
+<text x="1021" y="169" font-weight="bold">7-8. Delete (2,91)</text>
+<text x="1021" y="194">TOMBSTONED: seq 3</text>
+<text x="1021" y="219">Late stock: no emit</text>
+<text x="1324" y="169" font-weight="bold">9. Re-list (2,95)</text>
+<text x="1324" y="194">VISIBLE again: seq 4</text>
+<text x="1324" y="219">Uses stock from step 8</text>
+<text x="30" y="268" font-size="22" font-weight="bold">B. Writer crash after the sink write, before the offset commit</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="290" width="266" height="90" rx="10"/>
+<rect x="341" y="302" width="283" height="65" rx="10"/>
+<rect x="670" y="290" width="260" height="90" rx="10"/>
+<rect x="975" y="290" width="260" height="90" rx="10"/>
+<rect x="1281" y="290" width="288" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M296 335H339"/>
+<path d="M624 334H668"/>
+<path d="M930 335H973"/>
+<path d="M1235 335H1279"/>
+</g>
+<text x="45" y="319" font-weight="bold">10. Write offset 1,000</text>
+<text x="45" y="344">V123 seq 2</text>
+<text x="45" y="369">Version 7×2^40 + 2</text>
+<text x="356" y="331" font-weight="bold">11. Crash</text>
+<text x="356" y="356">Before committing 1,001</text>
+<text x="685" y="319" font-weight="bold">12. New writer</text>
+<text x="685" y="344">Resumes at 1,000</text>
+<text x="685" y="369">Rewrite is idempotent</text>
+<text x="990" y="319" font-weight="bold">13. Zombie after GC</text>
+<text x="990" y="344">Sends seq 1 for V123</text>
+<text x="990" y="369">Engine returns 409</text>
+<text x="1296" y="319" font-weight="bold">14. Advance watermark</text>
+<text x="1296" y="344">Contiguous durable</text>
+<text x="1296" y="369">offsets only</text>
+<text x="30" y="418" font-size="22" font-weight="bold">C. Projector crash mid-transaction</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="440" width="345" height="65" rx="10"/>
+<rect x="420" y="440" width="329" height="65" rx="10"/>
+<rect x="794" y="440" width="361" height="65" rx="10"/>
+<rect x="1201" y="440" width="368" height="65" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M375 472H418"/>
+<path d="M749 472H792"/>
+<path d="M1155 472H1199"/>
+</g>
+<text x="45" y="469" font-weight="bold">15. Transaction aborts</text>
+<text x="45" y="494">read_committed hides it</text>
+<text x="435" y="469" font-weight="bold">16. Restore state</text>
+<text x="435" y="494">Changelog or standby</text>
+<text x="809" y="469" font-weight="bold">17. Reprocess</text>
+<text x="809" y="494">From last committed input</text>
+<text x="1216" y="469" font-weight="bold">18. Same outputs</text>
+<text x="1216" y="494">Deterministic gates, merge</text>
+</g></svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="730" viewBox="0 0 1600 730">
+<title>H01 hybrid product search: three retrieval branches, one deadline</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="730" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H01 hybrid product search: three retrieval branches, one deadline</text>
+<text x="30" y="78">Original interview design. All traffic, policies and technologies are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">Serving: route by query type, retrieve in parallel, fuse, rerank</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="202" width="272" height="90" rx="10"/>
+<rect x="347" y="202" width="300" height="90" rx="10"/>
+<rect x="692" y="140" width="265" height="65" rx="10"/>
+<rect x="692" y="215" width="265" height="65" rx="10"/>
+<rect x="692" y="290" width="265" height="65" rx="10"/>
+<rect x="1002" y="202" width="261" height="90" rx="10"/>
+<rect x="1309" y="202" width="260" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M302 247H345"/>
+<path d="M647 247L690 172"/>
+<path d="M647 247H690"/>
+<path d="M647 247L690 322"/>
+<path d="M957 172L1000 247"/>
+<path d="M957 247H1000"/>
+<path d="M957 322L1000 247"/>
+<path d="M1263 247H1307"/>
+</g>
+<text x="45" y="231" font-weight="bold">Client / edge</text>
+<text x="45" y="256">Query, filters, store</text>
+<text x="45" y="281">Deadline = now + 200 ms</text>
+<text x="362" y="231" font-weight="bold">Search API + QU</text>
+<text x="362" y="256">Route: id, keyword, semantic</text>
+<text x="362" y="281">Filter AST, entity guard</text>
+<text x="707" y="169" font-weight="bold">Identifier lookup</text>
+<text x="707" y="194">TCIN / UPC term query</text>
+<text x="707" y="244" font-weight="bold">Lexical BM25, 8 shards</text>
+<text x="707" y="269">Top 300 per shard</text>
+<text x="707" y="319" font-weight="bold">Encoder + filtered ANN</text>
+<text x="707" y="344">Encoder 12 ms; k = 200</text>
+<text x="1017" y="231" font-weight="bold">Fusion</text>
+<text x="1017" y="256">Weighted RRF, k = 60</text>
+<text x="1017" y="281">Dedup, collapse parents</text>
+<text x="1324" y="231" font-weight="bold">Rerank top 200</text>
+<text x="1324" y="256">30 ms, else fused_order</text>
+<text x="1324" y="281">Facets, sort, cursor</text>
+<text x="30" y="383" font-size="16">Every branch queries the index generation below. No request-path call reaches Kafka or an authority.</text>
+<text x="30" y="413" font-size="22" font-weight="bold">Data: authorities to a versioned index generation (H03)</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="460" width="344" height="90" rx="10"/>
+<rect x="419" y="460" width="329" height="90" rx="10"/>
+<rect x="793" y="435" width="349" height="65" rx="10"/>
+<rect x="793" y="510" width="349" height="65" rx="10"/>
+<rect x="1188" y="460" width="381" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M374 505H417"/>
+<path d="M748 505L791 467"/>
+<path d="M748 505L791 542"/>
+<path d="M1142 467L1186 505"/>
+<path d="M1142 542L1186 505"/>
+</g>
+<text x="45" y="489" font-weight="bold">Authorities</text>
+<text x="45" y="514">Catalog, price, inventory</text>
+<text x="45" y="539">Policy: recalls, markets</text>
+<text x="434" y="489" font-weight="bold">Kafka: outbox + CDC</text>
+<text x="434" y="514">Keyed by variant_id</text>
+<text x="434" y="539">Replayable history</text>
+<text x="808" y="464" font-weight="bold">Version-aware indexer</text>
+<text x="808" y="489">Per-authority versions</text>
+<text x="808" y="539" font-weight="bold">Embedding pipeline</text>
+<text x="808" y="564">Vectors + model_version</text>
+<text x="1203" y="489" font-weight="bold">Index generation</text>
+<text x="1203" y="514">Postings, doc values, HNSW</text>
+<text x="1203" y="539">Eligibility bitmaps</text>
+<text x="30" y="613" font-size="22" font-weight="bold">Operations and control</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="635" width="369" height="65" rx="10"/>
+<rect x="444" y="635" width="365" height="65" rx="10"/>
+<rect x="855" y="635" width="352" height="65" rx="10"/>
+<rect x="1253" y="635" width="316" height="65" rx="10"/>
+</g>
+<text x="45" y="664" font-weight="bold">Result + cursor caches</text>
+<text x="45" y="689">Key: query, policy, manifest</text>
+<text x="459" y="664" font-weight="bold">Rules and synonyms</text>
+<text x="459" y="689">Versioned, reviewed config</text>
+<text x="870" y="664" font-weight="bold">Experiment assignment</text>
+<text x="870" y="689">Manifest per arm (H08)</text>
+<text x="1268" y="664" font-weight="bold">Telemetry and SLIs</text>
+<text x="1268" y="689">lexical_only rate, p99</text>
+</g></svg>

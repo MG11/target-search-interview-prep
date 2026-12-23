@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<title>H04 one request under one 200 ms deadline, left to right</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="600" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H04 one request under one 200 ms deadline, left to right</text>
+<text x="30" y="78">Practice walkthrough of the answer's section 10. Example data, times and thresholds are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">A. Normal request with a winning hedge (times in ms from arrival)</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="140" width="281" height="90" rx="10"/>
+<rect x="356" y="140" width="255" height="90" rx="10"/>
+<rect x="657" y="140" width="309" height="90" rx="10"/>
+<rect x="1011" y="140" width="248" height="90" rx="10"/>
+<rect x="1305" y="140" width="264" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M311 185H354"/>
+<path d="M611 185H655"/>
+<path d="M966 185H1009"/>
+<path d="M1259 185H1303"/>
+</g>
+<text x="45" y="169" font-weight="bold">1. t = 0-25</text>
+<text x="45" y="194">Admit; caches miss</text>
+<text x="45" y="219">QU + encoder in parallel</text>
+<text x="371" y="169" font-weight="bold">2. t = 25-85</text>
+<text x="371" y="194">16 shard calls</text>
+<text x="371" y="219">grpc-timeout ≈ 50 ms</text>
+<text x="672" y="169" font-weight="bold">3. t = 50 → 60</text>
+<text x="672" y="194">Hedge ANN shard 5</text>
+<text x="672" y="219">Hedge wins; cancel primary</text>
+<text x="1026" y="169" font-weight="bold">4. t = 85-150</text>
+<text x="1026" y="194">Merge 4,000; rerank</text>
+<text x="1026" y="219">Hydrate visible page</text>
+<text x="1320" y="169" font-weight="bold">5. t = 150-170</text>
+<text x="1320" y="194">Serialize and write</text>
+<text x="1320" y="219">30 ms reserve unused</text>
+<text x="30" y="268" font-size="22" font-weight="bold">B. ANN shard 5 slow on every replica</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="290" width="294" height="65" rx="10"/>
+<rect x="369" y="290" width="255" height="65" rx="10"/>
+<rect x="670" y="290" width="256" height="65" rx="10"/>
+<rect x="972" y="290" width="298" height="65" rx="10"/>
+<rect x="1315" y="290" width="254" height="65" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M324 322H367"/>
+<path d="M624 322H668"/>
+<path d="M926 322H970"/>
+<path d="M1270 322H1313"/>
+</g>
+<text x="45" y="319" font-weight="bold">6. Branch deadline</text>
+<text x="45" y="344">Cancel primary + hedge</text>
+<text x="384" y="319" font-weight="bold">7. ANN is optional</text>
+<text x="384" y="344">Lexical succeeded</text>
+<text x="685" y="319" font-weight="bold">8. mode=partial</text>
+<text x="685" y="344">coverage.ann = 7/8</text>
+<text x="987" y="319" font-weight="bold">9. Breaker opens</text>
+<text x="987" y="344">Slow calls &gt; 50% in 10 s</text>
+<text x="1330" y="319" font-weight="bold">10. Cache for 10 s</text>
+<text x="1330" y="344">With its mode</text>
+<text x="30" y="393" font-size="22" font-weight="bold">C. Redis cache lost, then D. slow channels</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="415" width="269" height="90" rx="10"/>
+<rect x="344" y="415" width="267" height="90" rx="10"/>
+<rect x="657" y="415" width="284" height="90" rx="10"/>
+<rect x="986" y="415" width="257" height="90" rx="10"/>
+<rect x="1288" y="415" width="281" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M299 460H342"/>
+<path d="M611 460H655"/>
+<path d="M941 460H984"/>
+<path d="M1243 460H1286"/>
+</g>
+<text x="45" y="444" font-weight="bold">11. Hit rate → 0</text>
+<text x="45" y="469">7,000 → 10,000 QPS</text>
+<text x="45" y="494">+43% retrieval load</text>
+<text x="359" y="444" font-weight="bold">12. Absorb</text>
+<text x="359" y="469">L1 head-query cache</text>
+<text x="359" y="494">Single-flight per key</text>
+<text x="672" y="444" font-weight="bold">13. Shed</text>
+<text x="672" y="469">Bots, deep pages first</text>
+<text x="672" y="494">Kill switch: ANN, facets</text>
+<text x="1001" y="444" font-weight="bold">14. Slow replica</text>
+<text x="1001" y="469">Outlier ejection 30 s</text>
+<text x="1001" y="494">≤ 20% ejected</text>
+<text x="1303" y="444" font-weight="bold">15. Slow client</text>
+<text x="1303" y="469">Channel unwritable</text>
+<text x="1303" y="494">Pause; bounded buffer</text>
+</g></svg>

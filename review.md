@@ -68,6 +68,8 @@ Numerical checks cover raw lexical/vector storage, replicated retention, annual 
 
 Four demos match documented outputs exactly. **29 tests** cover the nine algorithms, malformed/I/O parsing, replay/delete/recreation/concurrent versions, token-bucket limits/refill/pruning/clock errors and notification idempotency/unknown outcomes/attempt caps/in-flight concurrency. Small exhaustive color inputs and deep-tree cases provide focused additional coverage.
 
+Round 3 later added a fifth demo (`search-hld`) and nine tests, so the suite now runs five demos and 38 tests; see the [round-3 validation results](round-03-search-hld/review.md#results-22-december-2026).
+
 Diagrams are rendered and visually reviewed. Structural validation does not establish architectural or production correctness. SQL snippets are illustrative schemas, not a deployed/tested database implementation; no build, load, chaos, recovery or production benchmark is claimed.
 
 Repository privacy, pushed commit and remote artifact paths are verified after publishing. Local temporary rendering dependencies are not committed.

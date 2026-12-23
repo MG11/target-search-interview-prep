@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="610" viewBox="0 0 1600 610">
+<title>H03 near-real-time indexing: version gates per authority</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="610" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H03 near-real-time indexing: version gates per authority</text>
+<text x="30" y="78">Original interview design. All traffic, policies and technologies are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">Ingest and project: Kafka Streams with exactly_once_v2 inside Kafka</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="140" width="292" height="90" rx="10"/>
+<rect x="367" y="140" width="267" height="90" rx="10"/>
+<rect x="679" y="140" width="267" height="90" rx="10"/>
+<rect x="991" y="140" width="267" height="90" rx="10"/>
+<rect x="1303" y="140" width="266" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M322 185H365"/>
+<path d="M634 185H677"/>
+<path d="M946 185H989"/>
+<path d="M1258 185H1301"/>
+</g>
+<text x="45" y="169" font-weight="bold">Authorities</text>
+<text x="45" y="194">Catalog, price, inventory</text>
+<text x="45" y="219">Policy; outbox + CDC</text>
+<text x="382" y="169" font-weight="bold">Four input topics</text>
+<text x="382" y="194">48 partitions each</text>
+<text x="382" y="219">Co-partitioned by key</text>
+<text x="694" y="169" font-weight="bold">Version gates</text>
+<text x="694" y="194">Per authority and key</text>
+<text x="694" y="219">Drop late, duplicate</text>
+<text x="1006" y="169" font-weight="bold">State stores</text>
+<text x="1006" y="194">Latest per authority</text>
+<text x="1006" y="219">Changelog + standby</text>
+<text x="1318" y="169" font-weight="bold">Merge + emit</text>
+<text x="1318" y="194">HELD until catalog</text>
+<text x="1318" y="219">Emit on hash change</text>
+<text x="30" y="258" font-size="16">Kafka transactions cover offsets, state and outputs. The search engine is outside them, so the sinks are at-least-once.</text>
+<text x="30" y="288" font-size="22" font-weight="bold">Sinks: at-least-once delivery, idempotent version-conditional writes</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="310" width="338" height="65" rx="10"/>
+<rect x="30" y="385" width="338" height="65" rx="10"/>
+<rect x="413" y="310" width="383" height="65" rx="10"/>
+<rect x="413" y="385" width="383" height="65" rx="10"/>
+<rect x="841" y="310" width="338" height="65" rx="10"/>
+<rect x="841" y="385" width="338" height="65" rx="10"/>
+<rect x="1224" y="335" width="345" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M368 342H411"/>
+<path d="M368 417H411"/>
+<path d="M796 342H839"/>
+<path d="M796 417H839"/>
+<path d="M1179 342L1222 380"/>
+<path d="M1179 417L1222 380"/>
+</g>
+<text x="45" y="339" font-weight="bold">search.projection.v1</text>
+<text x="45" y="364">read_committed</text>
+<text x="45" y="414" font-weight="bold">search.availability.v1</text>
+<text x="45" y="439">Store stock deltas</text>
+<text x="428" y="339" font-weight="bold">Index writers</text>
+<text x="428" y="364">Version = epoch·2^40 + seq</text>
+<text x="428" y="414" font-weight="bold">Bitmap builders</text>
+<text x="428" y="439">Gated per variant, store</text>
+<text x="856" y="339" font-weight="bold">Serving index</text>
+<text x="856" y="364">Stale write returns 409</text>
+<text x="856" y="414" font-weight="bold">Availability bitmaps</text>
+<text x="856" y="439">Snapshot + watermark</text>
+<text x="1239" y="364" font-weight="bold">Search serving</text>
+<text x="1239" y="389">H01 and H02 read both</text>
+<text x="1239" y="414">Freshness SLI</text>
+<text x="30" y="488" font-size="22" font-weight="bold">Operations: lag, replay and repair</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="510" width="335" height="65" rx="10"/>
+<rect x="410" y="510" width="360" height="65" rx="10"/>
+<rect x="816" y="510" width="344" height="65" rx="10"/>
+<rect x="1206" y="510" width="363" height="65" rx="10"/>
+</g>
+<text x="45" y="539" font-weight="bold">Lag + freshness</text>
+<text x="45" y="564">Source-to-visible p99</text>
+<text x="425" y="539" font-weight="bold">DLQ + replay</text>
+<text x="425" y="564">Re-publish via the gates</text>
+<text x="831" y="539" font-weight="bold">Reconciler</text>
+<text x="831" y="564">4,096-bucket hash diff</text>
+<text x="1221" y="539" font-weight="bold">Gaps and epochs</text>
+<text x="1221" y="564">Suspect key → repair.v1</text>
+</g></svg>

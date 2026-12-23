@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<title>H08 relevance evaluation: offline gates, online experiments, guarded rollout</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="600" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H08 relevance evaluation: offline gates, online experiments, guarded rollout</text>
+<text x="30" y="78">Original interview design. All traffic, policies and technologies are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">Offline evaluation: judged sets on a pinned index generation</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="140" width="357" height="90" rx="10"/>
+<rect x="432" y="140" width="378" height="90" rx="10"/>
+<rect x="855" y="140" width="328" height="90" rx="10"/>
+<rect x="1228" y="140" width="341" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M387 185H430"/>
+<path d="M810 185H853"/>
+<path d="M1183 185H1226"/>
+</g>
+<text x="45" y="169" font-weight="bold">Judged-set builder</text>
+<text x="45" y="194">Head, torso, tail strata</text>
+<text x="45" y="219">PII scrub; monthly refresh</text>
+<text x="447" y="169" font-weight="bold">Judging tool</text>
+<text x="447" y="194">Graded; 20% double-judged</text>
+<text x="447" y="219">LLM pre-labels, audited</text>
+<text x="870" y="169" font-weight="bold">Evaluator</text>
+<text x="870" y="194">Candidate vs baseline</text>
+<text x="870" y="219">Pinned generation</text>
+<text x="1243" y="169" font-weight="bold">Gate report</text>
+<text x="1243" y="194">NDCG@10, identifiers</text>
+<text x="1243" y="219">ANN recall@100 ≥ 0.95</text>
+<text x="30" y="268" font-size="22" font-weight="bold">Online experiments: assign, serve, log, analyze</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="290" width="262" height="90" rx="10"/>
+<rect x="337" y="290" width="232" height="90" rx="10"/>
+<rect x="615" y="290" width="276" height="90" rx="10"/>
+<rect x="936" y="290" width="280" height="90" rx="10"/>
+<rect x="1262" y="290" width="307" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M292 335H335"/>
+<path d="M569 335H613"/>
+<path d="M891 335H934"/>
+<path d="M1216 335H1260"/>
+</g>
+<text x="45" y="319" font-weight="bold">Config service</text>
+<text x="45" y="344">Experiments + salts</text>
+<text x="45" y="369">Push; 30 s poll fallback</text>
+<text x="352" y="319" font-weight="bold">Gateway SDK</text>
+<text x="352" y="344">In-process hash</text>
+<text x="352" y="369">Bucket mod 10,000</text>
+<text x="630" y="319" font-weight="bold">Search API</text>
+<text x="630" y="344">Arm's manifest</text>
+<text x="630" y="369">manifest_id in cache key</text>
+<text x="951" y="319" font-weight="bold">Impressions, outcomes</text>
+<text x="951" y="344">Kafka, by ranking_id</text>
+<text x="951" y="369">Lake + completeness</text>
+<text x="1277" y="319" font-weight="bold">Daily analysis</text>
+<text x="1277" y="344">SRM, CUPED, delta method</text>
+<text x="1277" y="369">Scorecards</text>
+<text x="30" y="418" font-size="22" font-weight="bold">Rollout control: stop fast, ramp slowly, hold back</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="440" width="460" height="90" rx="10"/>
+<rect x="535" y="440" width="488" height="90" rx="10"/>
+<rect x="1069" y="440" width="500" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M490 485H533"/>
+<path d="M1023 485H1067"/>
+</g>
+<text x="45" y="469" font-weight="bold">Guardrail monitor</text>
+<text x="45" y="494">Kafka Streams</text>
+<text x="45" y="519">Per arm, per minute</text>
+<text x="550" y="469" font-weight="bold">Rollout controller</text>
+<text x="550" y="494">Stop, ramp, holdback</text>
+<text x="550" y="519">Versioned config writes</text>
+<text x="1084" y="469" font-weight="bold">Launch review</text>
+<text x="1084" y="494">Decision record</text>
+<text x="1084" y="519">Winning manifest default</text>
+</g></svg>

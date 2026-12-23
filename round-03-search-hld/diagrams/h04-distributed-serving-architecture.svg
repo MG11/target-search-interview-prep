@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<title>H04 distributed serving: one deadline across many shards and systems</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#506078"/></marker></defs>
+<rect width="1600" height="600" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#172b4d">
+<text x="30" y="40" font-size="28" font-weight="bold">H04 distributed serving: one deadline across many shards and systems</text>
+<text x="30" y="78">Original interview design. All traffic, policies and technologies are assumptions, not Target internals.</text>
+<text x="30" y="118" font-size="22" font-weight="bold">Request path: admitted by priority, one propagated deadline</text>
+<g fill="#eef8ef" stroke="#5f8865" stroke-width="2">
+<rect x="30" y="152" width="277" height="65" rx="10"/>
+<rect x="352" y="140" width="254" height="90" rx="10"/>
+<rect x="652" y="140" width="256" height="90" rx="10"/>
+<rect x="953" y="140" width="324" height="90" rx="10"/>
+<rect x="1323" y="140" width="246" height="90" rx="10"/>
+</g>
+<g stroke="#506078" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M307 184H350"/>
+<path d="M606 185H650"/>
+<path d="M908 185H951"/>
+<path d="M1277 185H1321"/>
+</g>
+<text x="45" y="181" font-weight="bold">Clients</text>
+<text x="45" y="206">Shoppers, apps, bots</text>
+<text x="367" y="169" font-weight="bold">Global LB + edge</text>
+<text x="367" y="194">Admission control</text>
+<text x="367" y="219">Priority classes</text>
+<text x="667" y="169" font-weight="bold">Search API (JVM)</text>
+<text x="667" y="194">Deadline manager</text>
+<text x="667" y="219">Fan-out executor</text>
+<text x="968" y="169" font-weight="bold">Merger + degrade policy</text>
+<text x="968" y="194">Mandatory vs optional</text>
+<text x="968" y="219">mode, coverage, degraded</text>
+<text x="1338" y="169" font-weight="bold">Response writer</text>
+<text x="1338" y="194">Netty writability</text>
+<text x="1338" y="219">Bounded buffers</text>
+<text x="30" y="258" font-size="16">The API fans out to the dependencies below. Each call carries the remaining budget as its gRPC timeout.</text>
+<text x="30" y="288" font-size="22" font-weight="bold">Dependencies: each client has a bulkhead, breaker, outlier ejection and hedge</text>
+<g fill="#eaf2ff" stroke="#5479ab" stroke-width="2">
+<rect x="30" y="310" width="288" height="90" rx="10"/>
+<rect x="363" y="310" width="273" height="90" rx="10"/>
+<rect x="681" y="310" width="250" height="90" rx="10"/>
+<rect x="977" y="310" width="265" height="90" rx="10"/>
+<rect x="1288" y="310" width="281" height="90" rx="10"/>
+</g>
+<text x="45" y="339" font-weight="bold">QU + encoder</text>
+<text x="45" y="364">Optional</text>
+<text x="45" y="389">qu_skipped, lexical_only</text>
+<text x="378" y="339" font-weight="bold">Lexical shard groups</text>
+<text x="378" y="364">8 shards; mandatory</text>
+<text x="378" y="389">for identifier queries</text>
+<text x="696" y="339" font-weight="bold">ANN shard groups</text>
+<text x="696" y="364">8 shards; optional</text>
+<text x="696" y="389">Hedge after p95</text>
+<text x="992" y="339" font-weight="bold">Features + reranker</text>
+<text x="992" y="364">Optional</text>
+<text x="992" y="389">Fallback: fused_order</text>
+<text x="1303" y="339" font-weight="bold">Hydration + policy</text>
+<text x="1303" y="364">Hydration degradable</text>
+<text x="1303" y="389">Local policy: mandatory</text>
+<text x="30" y="438" font-size="22" font-weight="bold">Operations: detect, decide, drill</text>
+<g fill="#fff5df" stroke="#a58545" stroke-width="2">
+<rect x="30" y="460" width="346" height="65" rx="10"/>
+<rect x="421" y="460" width="350" height="65" rx="10"/>
+<rect x="817" y="460" width="356" height="65" rx="10"/>
+<rect x="1219" y="460" width="350" height="65" rx="10"/>
+</g>
+<text x="45" y="489" font-weight="bold">SLO burn alerts</text>
+<text x="45" y="514">p99, errors, partial rate</text>
+<text x="436" y="489" font-weight="bold">Kill switches</text>
+<text x="436" y="514">Drop optional branches</text>
+<text x="832" y="489" font-weight="bold">Game days</text>
+<text x="832" y="514">Shard, zone, cache loss</text>
+<text x="1234" y="489" font-weight="bold">P0 runbook</text>
+<text x="1234" y="514">Mitigate, then diagnose</text>
+</g></svg>

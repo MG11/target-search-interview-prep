@@ -3,11 +3,13 @@
 import ast
 from contextlib import redirect_stdout
 import importlib
+import importlib.util
 from io import StringIO
 import math
 from pathlib import Path
 import re
 import struct
+import sys
 import unittest
 from urllib.parse import unquote
 import xml.etree.ElementTree as ET
@@ -128,6 +130,79 @@ def validate_diagrams_and_arithmetic() -> None:
     print("17 SVG/PNG pairs, 13 diagram-answer mappings and worked arithmetic valid")
 
 
+def validate_round_three() -> None:
+    round_dir = ROOT / "round-03-search-hld"
+    for name in ("README.md", "framework.md", "sources.md", "concepts.md",
+                 "coverage.md", "mock-interview.md", "study-plan.md",
+                 "final-day.md", "review.md", "individual-solutions/README.md",
+                 "diagrams/text-diagrams.md", "diagrams/render_diagrams.py"):
+        assert (round_dir / name).is_file(), name
+    answers = sorted((round_dir / "individual-solutions").glob("H*.md"))
+    assert [path.name[:3] for path in answers] == [f"H0{n}" for n in range(1, 9)]
+    provenance = "> **Provenance:** ENGINEERING SYNTHESIS. **Practice only**"
+    embedded: set[str] = set()
+    for path in answers:
+        text = path.read_text()
+        assert numbered_sections(path) == list(range(1, 16)), path
+        route = text.split("## 60-minute interview route", 1)[1].split("\n## ", 1)[0]
+        intervals = re.findall(r"^\| (\d+)-(\d+) \|", route, re.M)
+        assert sum(int(end) - int(start) for start, end in intervals) == 60, path
+        assert text.count(provenance) == 1, path
+        assert "## Interviewer follow-ups" in text and "## Two-minute spoken close" in text
+        stems = re.findall(r"!\[[^\]]+\]\(\.\./diagrams/([a-z0-9-]+)\.png\)", text)
+        assert len(stems) == len(set(stems)) == 2, path
+        for stem in stems:
+            assert f"(../diagrams/{stem}.svg)" in text, (path, stem)
+        embedded.update(stems)
+
+    readme = (round_dir / "README.md").read_text()
+    headings = ("## Priority checklist", "## Fundamentals to refresh",
+                "## Ready-for-round criteria")
+    positions = [readme.index(heading) for heading in headings]
+    assert positions == sorted(positions)
+    checklist = re.findall(
+        r"^- \[ \] \*\*(\d)\. \[[^\]]+\]\(individual-solutions/(H0\d)-", readme, re.M,
+    )
+    assert checklist == [(str(n), f"H0{n}") for n in range(1, 9)], checklist
+    for nav, link in (("README.md", "round-03-search-hld/README.md#priority-checklist"),
+                      ("rounds/README.md", "../round-03-search-hld/README.md#priority-checklist")):
+        assert f"]({link})" in (ROOT / nav).read_text(), nav
+
+    concepts = (round_dir / "concepts.md").read_text()
+    assert re.findall(r"^## C(\d+)\. ", concepts, re.M) == [str(n) for n in range(1, 11)]
+    for section in re.split(r"^## C\d+\. ", concepts, flags=re.M)[1:]:
+        steps = re.findall(r"^\*\*(\d)\. [A-Z]", section, re.M)
+        assert steps == [str(n) for n in range(1, 8)], section[:60]
+
+    diagrams = round_dir / "diagrams"
+    svgs = {path.stem for path in diagrams.glob("*.svg")}
+    assert len(embedded) == 16 and svgs == embedded
+    assert {path.stem for path in diagrams.glob("*.png")} == embedded
+    for stem in sorted(embedded):
+        ET.parse(diagrams / f"{stem}.svg")
+        data = (diagrams / f"{stem}.png").read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n", stem
+        width, height = struct.unpack(">II", data[16:24])
+        assert width == 1600 and height >= 600, stem
+    spec = importlib.util.spec_from_file_location(
+        "round3_render_diagrams", diagrams / "render_diagrams.py",
+    )
+    renderer = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = renderer
+    spec.loader.exec_module(renderer)
+    assert renderer.check_outputs() == []
+
+    stream = StringIO()
+    with redirect_stdout(stream):
+        demo.search_hld_demo()
+    assert f"```text\n{stream.getvalue()}```" in (ROOT / "practice/README.md").read_text()
+    assert math.ceil(100 / 0.03) == 3334
+    assert 100 + 400 + 1600 + 3200 == 5300
+    assert round(1 - 0.99 ** 8, 3) == 0.077
+    assert math.ceil(math.e / 1e-4) * 5 * 4 == 543_660
+    print("Round 3: 8 HLDs, checklist order, C1-C10, 16 SVG/PNG pairs, renderer and arithmetic valid")
+
+
 def validate_demos() -> None:
     expected = {
         demo.coding_demo: (
@@ -140,18 +215,32 @@ def validate_demos() -> None:
         demo.notifications_demo: "accepted\ncalls=1\nunknown\nsuppressed\n",
         demo.limiter_demo: "True\nTrue\nFalse\nTrue\n",
         demo.ingestion_demo: "line 2: invalid JSON\nNone\n",
+        demo.search_hld_demo: (
+            "rrf: A=0.031778 C=0.016393 B=0.016129\n"
+            "filtered page: bounded_expansion hits=24 examined=2100 eligible=48 underfilled=False\n"
+            "filtered rerank: exact_filtered hits=100 examined=5300 eligible=303 underfilled=False\n"
+            "filtered no-exact: bounded_expansion hits=96 examined=5300 eligible=96 underfilled=True\n"
+            "gate: applied/HELD applied/HELD applied/VISIBLE#1 applied/VISIBLE#2 stale/VISIBLE "
+            "duplicate/VISIBLE applied/TOMBSTONED#3 applied/TOMBSTONED applied/VISIBLE#4\n"
+            "as-of: 10:45=4.1 11:01=4.1 12:00=4.3\n"
+            "count-min: width=27183 depth=5 bytes=543660 error_at_500k=50\n"
+            "space-saving: tv=40(err 0) q96=20(err 19)\n"
+            "ndcg@3: R7=0.6885 R8=0.8839 vector=0.3806\n"
+            "vector recall@3=1.00 mrr=0.611\n"
+        ),
     }
     for function, output in expected.items():
         stream = StringIO()
         with redirect_stdout(stream):
             function()
         assert stream.getvalue() == output, function.__name__
-    print("Four end-to-end demos match documented outputs exactly")
+    print("Five end-to-end demos match documented outputs exactly")
 
 
 if __name__ == "__main__":
     validate_documents()
     validate_diagrams_and_arithmetic()
+    validate_round_three()
     validate_demos()
     suite = unittest.defaultTestLoader.loadTestsFromModule(
         importlib.import_module("practice.test_practice"),
