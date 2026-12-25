@@ -29,6 +29,38 @@ separate quality from latency and availability, and a rollout with fast
 rollback. Use [H04](H04-distributed-serving.md)'s 200 ms p99 search budget and
 10,000 peak (4,000 average) searches per second.
 
+## Prerequisites
+
+Have these ready before the 60-minute route. They are background, not
+dependencies: the answer below stands alone. Do the self-check first and open a
+link only for a question you can't answer in about a minute.
+
+| Prerequisite | Type | Why this answer needs it |
+|---|---|---|
+| [H01 Hybrid product search](H01-hybrid-product-search.md) | Earlier answer | The ranking pipeline whose changes this answer evaluates |
+| [H02 Filtered vector retrieval](H02-filtered-vector-retrieval.md) | Earlier answer | Filtered ANN recall, measured separately from ranking quality |
+| [H04 Distributed serving](H04-distributed-serving.md) | Earlier answer | The 200 ms p99 budget and availability used as guardrails |
+| [C10 Ranking and retrieval metrics](../concepts.md#c10-ranking-and-retrieval-metrics) | Concept | NDCG, MRR, recall@k and the sample-ratio check |
+| [C4 Reciprocal rank fusion](../concepts.md#c4-reciprocal-rank-fusion) | Concept | Fusion settings are one of the changes experiments compare |
+| [C3 Embeddings, similarity and ANN indexes](../concepts.md#c3-embeddings-similarity-and-ann-indexes) | Concept | Why a faithful ANN index can still return irrelevant items |
+| [T02 Lexical plus vector search](../../questions/T02-hybrid-search.md) | Refresher | Evaluating ANN recall against an exact baseline |
+| [Product search HLD](../../01-product-search.md) | Refresher | Its relevance section: offline NDCG, then controlled experiments with guardrails |
+
+**Hands-on:** from the repo root, run `python3 -m practice.demo search-hld`. The
+`ndcg@3:` and `vector recall@3=` lines show judged rankings where recall is 1.00
+but NDCG is poor ([what each line shows](../../practice/README.md)).
+
+**Self-check**
+
+1. What does DCG discount by position, and what does NDCG divide by?
+   ([C10](../concepts.md#c10-ranking-and-retrieval-metrics))
+2. Why can an ANN index with recall 1.00 against exact search still score
+   poorly on NDCG? ([C10](../concepts.md#c10-ranking-and-retrieval-metrics),
+   [C3](../concepts.md#c3-embeddings-similarity-and-ann-indexes))
+3. The planned split is 50/50, but the logged exposures aren't. What check runs
+   before anyone reads the scorecard?
+   ([C10](../concepts.md#c10-ranking-and-retrieval-metrics))
+
 ## 60-minute interview route
 
 | Minutes | Sections | Conversation |

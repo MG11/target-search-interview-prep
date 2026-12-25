@@ -26,6 +26,31 @@ deletes, never mixing vector spaces, with shadow evaluation, an atomic cutover
 and a rollback that stays current. What happens on corruption or region loss
 midway?
 
+## Prerequisites
+
+Have these ready before the 60-minute route. They are background, not
+dependencies: the answer below stands alone. Do the self-check first and open a
+link only for a question you can't answer in about a minute.
+
+| Prerequisite | Type | Why this answer needs it |
+|---|---|---|
+| [H01 Hybrid product search](H01-hybrid-product-search.md) | Earlier answer | The index, embeddings and serving path being migrated |
+| [H03 Near-real-time indexing](H03-near-real-time-indexing.md) | Earlier answer | The versioned projection log and monotonic writes that make dual apply and replay safe |
+| [C3 Embeddings, similarity and ANN indexes](../concepts.md#c3-embeddings-similarity-and-ann-indexes) | Concept | A new model re-embeds every document, and two vector spaces never mix |
+| [C6 Refresh, flush and segment merges](../concepts.md#c6-refresh-flush-and-segment-merges) | Concept | Backfill tuning and merge pressure during a bulk load |
+| [C10 Ranking and retrieval metrics](../concepts.md#c10-ranking-and-retrieval-metrics) | Concept | Shadow-evaluation metrics and guardrails for the cutover decision |
+| [T07 SQL to Elasticsearch without downtime](../../questions/T07-search-migration.md) | Refresher | Catch-up, verification and an atomic routing or alias switch |
+| [T02 Lexical plus vector search](../../questions/T02-hybrid-search.md) | Refresher | Changing the embedding model |
+
+**Self-check**
+
+1. Why can't one request combine vectors from the old and new embedding models?
+   ([C3](../concepts.md#c3-embeddings-similarity-and-ann-indexes))
+2. What makes the cutover atomic, and what must stay current until the rollback
+   window closes? ([T07](../../questions/T07-search-migration.md))
+3. What do you change for a bulk backfill that you must not change for the live
+   fast lane? ([C6](../concepts.md#c6-refresh-flush-and-segment-merges))
+
 ## 60-minute interview route
 
 | Minutes | Sections | Conversation |

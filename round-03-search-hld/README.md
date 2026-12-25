@@ -14,15 +14,16 @@ This is the **study order**, ranked by expected value for a search-HLD round for
 this role. It is deliberately separate from evidence chronology, which is kept in
 the [answer index](individual-solutions/README.md#evidence-chronology) and the
 [source ledger](sources.md). Tick a box only when every "Ready when" item is true
-without notes.
+without notes. Each item's prerequisites link to that answer's full list and a
+three-question self-check; do the self-check before the 60-minute pass.
 
 - [ ] **1. [Hybrid product search](individual-solutions/H01-hybrid-product-search.md)**:
   exact SKU and natural-language queries through analyzers, BM25, ANN,
   eligibility, fusion/dedup/reranking, facets, sorting and pagination. Covers
   "why not vectors alone?" and "when to add a vector DB vs. the existing stack?".
-  - Fundamentals: [postings and analyzers](concepts.md#c1-postings-lists-and-analyzers),
-    [BM25](concepts.md#c2-bm25-scoring), [embeddings](concepts.md#c3-embeddings-similarity-and-ann-indexes),
-    [RRF](concepts.md#c4-reciprocal-rank-fusion), [facets](concepts.md#c5-facets-and-bitmaps)
+  - Prerequisites ([full list and self-check](individual-solutions/H01-hybrid-product-search.md#prerequisites)):
+    start here; no earlier answer needed. Concepts: [postings and analyzers](concepts.md#c1-postings-lists-and-analyzers), [BM25](concepts.md#c2-bm25-scoring), [embeddings and ANN](concepts.md#c3-embeddings-similarity-and-ann-indexes), [RRF](concepts.md#c4-reciprocal-rank-fusion), [facets, bitmaps and sketches](concepts.md#c5-facets-and-bitmaps).
+    Refreshers: [T01 search basics](../questions/T01-search-fundamentals.md), [T02 hybrid search](../questions/T02-hybrid-search.md).
   - Ready when: you can draw the query path from memory in five minutes; route
     `TCIN 12345678`, `iphone 15 case` and `comfy couch for small apartment`
     differently and justify it; give the facet and price-sort semantics in one
@@ -30,8 +31,9 @@ without notes.
 - [ ] **2. [Filtered vector retrieval](individual-solutions/H02-filtered-vector-retrieval.md)**:
   running shoes under INR 5000, size 8, available near me, when only 3 of the
   ANN top 100 qualify.
-  - Fundamentals: [embeddings and ANN](concepts.md#c3-embeddings-similarity-and-ann-indexes),
-    [bitmaps](concepts.md#c5-facets-and-bitmaps), [ranking metrics](concepts.md#c10-ranking-and-retrieval-metrics)
+  - Prerequisites ([full list and self-check](individual-solutions/H02-filtered-vector-retrieval.md#prerequisites)):
+    builds on [H01](individual-solutions/H01-hybrid-product-search.md). Concepts: [embeddings and ANN](concepts.md#c3-embeddings-similarity-and-ann-indexes), [facets, bitmaps and sketches](concepts.md#c5-facets-and-bitmaps), [ranking metrics](concepts.md#c10-ranking-and-retrieval-metrics).
+    Refreshers: [T02 hybrid search](../questions/T02-hybrid-search.md).
   - Ready when: you can compute selectivity and the 3,334-candidate post-filter
     requirement; choose among filter-aware ANN, bounded expansion, exact filtered
     scoring and honest underfill; and design an HNSW vs. ScaNN benchmark at equal
@@ -41,8 +43,9 @@ without notes.
   older product; per-authority versions; Kafka Streams; late and duplicate events;
   tombstones; crash after the sink write but before the offset commit; gaps,
   epochs and reconciliation.
-  - Fundamentals: [Kafka](concepts.md#c7-kafka-ordering-offsets-and-transactions),
-    [refresh and merge](concepts.md#c6-refresh-flush-and-segment-merges)
+  - Prerequisites ([full list and self-check](individual-solutions/H03-near-real-time-indexing.md#prerequisites)):
+    builds on [H01](individual-solutions/H01-hybrid-product-search.md). Concepts: [Kafka](concepts.md#c7-kafka-ordering-offsets-and-transactions), [refresh and merge](concepts.md#c6-refresh-flush-and-segment-merges).
+    Refreshers: [T03 crash before commit](../questions/T03-kafka-correctness.md), [T04 Kafka Streams](../questions/T04-kafka-streams.md), [T05 consumer lag](../questions/T05-consumer-lag.md), [D01 stale updates](../questions/D01-ingestion-review.md).
   - Ready when: you can replay the crash sequence and prove no stale overwrite;
     explain why Kafka exactly-once does not cover the search sink; and say where
     the tombstone lives and for how long.
@@ -50,8 +53,9 @@ without notes.
   multiple systems and shards, one deadline, fan-out top-K and merge limits, JVM
   cancellation and bulkheads, cache loss, a slow channel, partial vs. mandatory
   failures, and a P0 drill.
-  - Fundamentals: [JVM concurrency](concepts.md#c8-jvm-concurrency-and-cancellation),
-    [resilience](concepts.md#c9-resilience-patterns)
+  - Prerequisites ([full list and self-check](individual-solutions/H04-distributed-serving.md#prerequisites)):
+    builds on [H01](individual-solutions/H01-hybrid-product-search.md). Concepts: [JVM concurrency](concepts.md#c8-jvm-concurrency-and-cancellation), [resilience](concepts.md#c9-resilience-patterns).
+    Refreshers: [T08 tail latency](../questions/T08-tail-latency.md), [J02 executors](../questions/J02-jvm-concurrency.md), [T06 Redis caching](../questions/T06-redis.md); for the P0 drill, your own [B03 incident](../questions/B03-incident.md).
   - Ready when: you can split a 200 ms budget; compute the 1 - 0.99^8 tail
     exposure; classify each dependency as mandatory or optional; explain why
     `CompletableFuture.cancel(true)` does not stop remote work; and run the
@@ -59,33 +63,36 @@ without notes.
 - [ ] **5. [Zero-downtime index and embedding-model migration](individual-solutions/H05-zero-downtime-migration.md)**:
   snapshot/CDC, dual apply, deletes, no mixed vector spaces, shadow evaluation,
   atomic cutover, a current rollback target, corruption and region loss.
-  - Fundamentals: [embeddings](concepts.md#c3-embeddings-similarity-and-ann-indexes),
-    [refresh and merge](concepts.md#c6-refresh-flush-and-segment-merges),
-    [metrics](concepts.md#c10-ranking-and-retrieval-metrics)
+  - Prerequisites ([full list and self-check](individual-solutions/H05-zero-downtime-migration.md#prerequisites)):
+    builds on [H01](individual-solutions/H01-hybrid-product-search.md) and [H03](individual-solutions/H03-near-real-time-indexing.md). Concepts: [embeddings and ANN](concepts.md#c3-embeddings-similarity-and-ann-indexes), [refresh and merge](concepts.md#c6-refresh-flush-and-segment-merges), [ranking metrics](concepts.md#c10-ranking-and-retrieval-metrics).
+    Refreshers: [T07 search migration](../questions/T07-search-migration.md), [T02 hybrid search](../questions/T02-hybrid-search.md).
   - Ready when: you can name the snapshot/CDC boundary; show why a delete during
     backfill cannot resurrect a product; state the cutover unit (index generation
     plus query encoder plus ranker); and give the go/no-go gates and rollback trigger.
 - [ ] **6. [Low-latency ranking feature store](individual-solutions/H06-ranking-feature-store.md)**:
   online/offline skew, point-in-time training, batch reads, stale or missing
   features, hot keys, versioning and fallback.
-  - Fundamentals: [Kafka](concepts.md#c7-kafka-ordering-offsets-and-transactions),
-    [resilience](concepts.md#c9-resilience-patterns), [metrics](concepts.md#c10-ranking-and-retrieval-metrics)
+  - Prerequisites ([full list and self-check](individual-solutions/H06-ranking-feature-store.md#prerequisites)):
+    builds on [H01](individual-solutions/H01-hybrid-product-search.md) and [H04](individual-solutions/H04-distributed-serving.md). Concepts: [Kafka](concepts.md#c7-kafka-ordering-offsets-and-transactions), [resilience](concepts.md#c9-resilience-patterns), [ranking metrics](concepts.md#c10-ranking-and-retrieval-metrics).
+    Refreshers: [T06 Redis caching](../questions/T06-redis.md), [T04 Kafka Streams](../questions/T04-kafka-streams.md), [Feast point-in-time joins](https://docs.feast.dev/getting-started/concepts/point-in-time-joins).
   - Ready when: you can explain event time vs. availability time with a leak
     example; size the 2 GB replicated item-feature table; and describe the
     fallback ladder from the full model to fusion order.
 - [ ] **7. [Autocomplete and trending queries](individual-solutions/H07-autocomplete-trending.md)**:
   prefixes, heavy hitters, event-time windows, skew, abuse/privacy and
   personalization.
-  - Fundamentals: [Kafka](concepts.md#c7-kafka-ordering-offsets-and-transactions),
-    [bitmaps](concepts.md#c5-facets-and-bitmaps), [resilience](concepts.md#c9-resilience-patterns)
+  - Prerequisites ([full list and self-check](individual-solutions/H07-autocomplete-trending.md#prerequisites)):
+    builds on [H03](individual-solutions/H03-near-real-time-indexing.md). Concepts: [postings and analyzers](concepts.md#c1-postings-lists-and-analyzers), [facets, bitmaps and sketches](concepts.md#c5-facets-and-bitmaps), [Kafka](concepts.md#c7-kafka-ordering-offsets-and-transactions), [resilience](concepts.md#c9-resilience-patterns).
+    Refreshers: [C09 top-k queries](../questions/C09-top-k.md), [T04 Kafka Streams](../questions/T04-kafka-streams.md), [T05 consumer lag](../questions/T05-consumer-lag.md).
   - Ready when: you can size the prefix table; compute the Count-Min width from
     e/ε; explain watermarks and late events; and say which suggestions may never
     appear (privacy floor) and why.
 - [ ] **8. [Relevance evaluation and experiments](individual-solutions/H08-relevance-evaluation.md)**:
   judgments, ANN recall vs. NDCG/MRR, click bias, assignment and exposures, A/B
   guardrails, quality vs. latency/availability, rollout and rollback.
-  - Fundamentals: [ranking metrics](concepts.md#c10-ranking-and-retrieval-metrics),
-    [RRF](concepts.md#c4-reciprocal-rank-fusion)
+  - Prerequisites ([full list and self-check](individual-solutions/H08-relevance-evaluation.md#prerequisites)):
+    builds on [H01](individual-solutions/H01-hybrid-product-search.md), [H02](individual-solutions/H02-filtered-vector-retrieval.md) and [H04](individual-solutions/H04-distributed-serving.md). Concepts: [ranking metrics](concepts.md#c10-ranking-and-retrieval-metrics), [RRF](concepts.md#c4-reciprocal-rank-fusion), [embeddings and ANN](concepts.md#c3-embeddings-similarity-and-ann-indexes).
+    Refreshers: [T02 hybrid search](../questions/T02-hybrid-search.md), [product search HLD](../01-product-search.md).
   - Ready when: you can compute NDCG@3 by hand; explain why 99% ANN recall can
     coexist with poor NDCG; derive the roughly 3.04M users-per-arm sample size;
     and name three guardrails that would stop a launch.

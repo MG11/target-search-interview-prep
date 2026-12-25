@@ -26,6 +26,37 @@ per second at peak. Also show a "Trending now" module of rising queries per
 region. Cover prefix serving, heavy hitters, event-time windows, skew, abuse
 and privacy, and light personalization.
 
+## Prerequisites
+
+Have these ready before the 60-minute route. They are background, not
+dependencies: the answer below stands alone. Do the self-check first and open a
+link only for a question you can't answer in about a minute.
+
+| Prerequisite | Type | Why this answer needs it |
+|---|---|---|
+| [H03 Near-real-time indexing](H03-near-real-time-indexing.md) | Earlier answer | Keying, replay and late-event discipline, reused here for query-log counts |
+| [C1 Postings lists and analyzers](../concepts.md#c1-postings-lists-and-analyzers) | Concept | Prefix options: a precomputed prefix table, edge n-grams or an FST |
+| [C5 Facets and bitmaps](../concepts.md#c5-facets-and-bitmaps) | Concept | Count-Min and HyperLogLog for heavy hitters and distinct users |
+| [C7 Kafka ordering, offsets and transactions](../concepts.md#c7-kafka-ordering-offsets-and-transactions) | Concept | Why key ordering turns a viral query into a hot partition |
+| [C9 Resilience patterns](../concepts.md#c9-resilience-patterns) | Concept | Suggest is optional, so it degrades silently instead of failing search |
+| [C09 Top-k frequent search queries](../../questions/C09-top-k.md) | Refresher | The exact top-k that the sketches approximate |
+| [T04 Kafka Streams, joins, windows and late events](../../questions/T04-kafka-streams.md) | Refresher | Event-time windows and grace periods |
+| [T05 Consumer lag during a sale](../../questions/T05-consumer-lag.md) | Refresher | Why a backlog builds during a spike, and how it drains |
+
+**Hands-on:** from the repo root, run `python3 -m practice.demo search-hld`. The
+`count-min:` and `space-saving:` lines show this answer's sketch sizing and a
+heavy-hitter table ([what each line shows](../../practice/README.md)).
+
+**Self-check**
+
+1. Does a Count-Min sketch overcount or undercount, and what bounds its error?
+   ([C5](../concepts.md#c5-facets-and-bitmaps))
+2. A backlog drains after an outage. Why must trending counts use event time,
+   not arrival time? ([T04](../../questions/T04-kafka-streams.md))
+3. Why does keying by normalized query create a hot partition during a viral
+   search, and when do you split the key?
+   ([C7](../concepts.md#c7-kafka-ordering-offsets-and-transactions))
+
 ## 60-minute interview route
 
 | Minutes | Sections | Conversation |
